@@ -250,6 +250,7 @@
           "SITE_VIDEO_TOO_LARGE",
           "SITE_BUNDLE_TOO_LARGE",
           "SITE_TOO_MANY_FILES",
+          "SITE_TOO_MANY_PAGES",
           "MEDIA_SOURCE_NOT_ALLOWED",
           "MEDIA_SOURCE_UNAVAILABLE",
           "MEDIA_SOURCE_REDIRECT_REFUSED",
@@ -83220,7 +83221,7 @@
             }
           },
           "422": {
-            "description": "Replay mismatch; a source the allowlist or the address screening refuses (INVALID_INPUT, the public MEDIA_* code of the refusal in its message), or one without a size the server can prove; a path outside the permitted publication prefix or reserved on a tenant site host; a video over the per-video size of the plan (details.path, details.limit_bytes); a bundle over the site size of the plan (details.limit_bytes) or over the technical cap of 10000 bundle files, counting HTML, assets and private fragments on every plan, separately from published pages (details.limit_files)",
+            "description": "Replay mismatch; a source the allowlist or the address screening refuses (INVALID_INPUT, the public MEDIA_* code of the refusal in its message), or one without a size the server can prove; a path outside the permitted publication prefix or reserved on a tenant site host; a video over the per-video size of the plan (details.path, details.limit_bytes); a bundle over the site size of the plan (details.limit_bytes) or over the technical cap of 10000 bundle files, counting HTML, assets and private fragments on every plan, separately from published pages (details.limit_files); on the free plan a resulting site of more pages than the plan publishes, the home and legal pages counted (details.pages, details.limit_pages)",
             "x-error-codes": [
               "IDEMPOTENCY_KEY_MISMATCH",
               "SITE_PATH_OUTSIDE_PUBLISHABLE_PREFIX",
@@ -83228,6 +83229,7 @@
               "SITE_VIDEO_TOO_LARGE",
               "SITE_BUNDLE_TOO_LARGE",
               "SITE_TOO_MANY_FILES",
+              "SITE_TOO_MANY_PAGES",
               "INVALID_INPUT"
             ],
             "content": {
@@ -83485,7 +83487,7 @@
             }
           },
           "422": {
-            "description": "Replay mismatch; a file the server was to fetch from its source could not be fetched (INVALID_INPUT, naming the file and the public code); a path outside the permitted publication prefix or reserved on a tenant site host; an HTML tag over the parser bound (details.path, details.limit_bytes, details.tag, details.attr); a video over the per-video size of the plan (details.path, details.limit_bytes); a bundle over the site size of the plan (details.limit_bytes) or the technical cap of 10000 bundle files, counting HTML, assets and private fragments on every plan, separately from published pages (details.limit_files); a cookie banner page without a required control or with script, an overridden privacy policy without a cookie section, or a known tracker that cannot be put under cookie consent (the message names the file or tracker); an invite page (invite/index.html) without the /widget/referral.v1.js script, without an element marked data-tgf-link=\"bot\", or with a bot link that has no href (the message names the file); a ticket that lists tgf-gate.json (access rules are not a file of the bundle: request a new ticket without it); a legal/index.html that does not link both /terms and /privacy (the message names the file and the missing links)",
+            "description": "Replay mismatch; a file the server was to fetch from its source could not be fetched (INVALID_INPUT, naming the file and the public code); a path outside the permitted publication prefix or reserved on a tenant site host; an HTML tag over the parser bound (details.path, details.limit_bytes, details.tag, details.attr); a video over the per-video size of the plan (details.path, details.limit_bytes); a bundle over the site size of the plan (details.limit_bytes) or the technical cap of 10000 bundle files, counting HTML, assets and private fragments on every plan, separately from published pages (details.limit_files); on the free plan a resulting site of more pages than the plan publishes, the home and legal pages counted (details.pages, details.limit_pages); a cookie banner page without a required control or with script, an overridden privacy policy without a cookie section, or a known tracker that cannot be put under cookie consent (the message names the file or tracker); an invite page (invite/index.html) without the /widget/referral.v1.js script, without an element marked data-tgf-link=\"bot\", or with a bot link that has no href (the message names the file); a ticket that lists tgf-gate.json (access rules are not a file of the bundle: request a new ticket without it); a legal/index.html that does not link both /terms and /privacy (the message names the file and the missing links)",
             "x-error-codes": [
               "IDEMPOTENCY_KEY_MISMATCH",
               "SITE_PATH_OUTSIDE_PUBLISHABLE_PREFIX",
@@ -83502,6 +83504,7 @@
               "SITE_VIDEO_TOO_LARGE",
               "SITE_BUNDLE_TOO_LARGE",
               "SITE_TOO_MANY_FILES",
+              "SITE_TOO_MANY_PAGES",
               "SITE_GATE_FILE_RETIRED",
               "INVALID_INPUT"
             ],
