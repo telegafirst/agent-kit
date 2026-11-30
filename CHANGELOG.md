@@ -2,6 +2,11 @@
 
 ## Agent-facing changes
 
+### 1.0.42 — 2026-11-30
+
+- Подключение бота: сразу после токена платформа сама включает нужные настройки бота — вход в группы, выключенный Group Privacy (у бота, созданного вручную в @BotFather), общение бота с ботами (Bot-to-Bot). Владельцу в @BotFather остаётся главное мини-приложение (и необязательный Direct Link). `BOT_SETTINGS_INCOMPLETE` от `register_existing_bot` и `resume_bot_connection` теперь означает, что платформа не смогла включить настройку из details.missing автоматически или что главное мини-приложение не задано; прежний ручной путь в @BotFather остаётся запасным, повтор `resume_bot_connection` включает настройки заново.
+- Инфраструктура: блокировка `BOT_TO_BOT_DISABLED` наступает только после одной автоматической попытки платформы включить Bot-to-Bot; дальше — проверка в @BotFather и `resume_infrastructure`.
+
 ### 1.0.41 — 2026-11-18
 
 - Интеграции v1, CRM: новый инструмент `list_crm_pipelines` читает из подключённой CRM (bitrix24, amocrm) воронки и их стадии по идентификаторам самой CRM — значения для pipeline_id, default_stage_id и paid_stage_id в `configure_integration`. amoCRM подключается долгоживущим токеном: `configure_integration` принимает `{type: amocrm, subdomain, access_token}`; `list_integrations` и `delete_integration` работают и с amocrm. Отказ CRM при подключении — `CRM_CONNECTION_FAILED`, ничего не сохранено.

@@ -103554,7 +103554,7 @@
             }
           },
           "409": {
-            "description": "BOT_SETTINGS_INCOMPLETE: the bot lacks settings the platform needs; details.missing names them (can_join_groups, has_main_web_app, can_manage_bots). The main Mini App URL is the tenant Mini App origin plus /miniapp, as POST /api/v1/tools/onboarding/mini-app-origin returns for channel telegram. The connection stays reserved: switch them on in @BotFather and call bot-connection/resume without the token. Other 409 codes refuse the connection itself.",
+            "description": "BOT_SETTINGS_INCOMPLETE: right after the token the platform itself switches on the bot settings it needs (can_join_groups, can_read_all_group_messages for a bot made by hand in @BotFather, can_manage_bots for the platform bot, Bot-to-Bot Communication); this code means that it could not switch on a setting details.missing names, or that the main Mini App (has_main_web_app) is not set — the main Mini App is always the owner’s own step in @BotFather. The main Mini App URL is the tenant Mini App origin plus /miniapp, as POST /api/v1/tools/onboarding/mini-app-origin returns for channel telegram. The connection stays reserved: switch the named settings on in @BotFather and call bot-connection/resume without the token. Other 409 codes refuse the connection itself.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -103650,7 +103650,7 @@
             }
           },
           "409": {
-            "description": "BOT_SETTINGS_INCOMPLETE: the bot lacks settings the platform needs; details.missing names them (can_join_groups, has_main_web_app, can_manage_bots). The main Mini App URL is the tenant Mini App origin plus /miniapp, as POST /api/v1/tools/onboarding/mini-app-origin returns for channel telegram. The connection stays reserved: switch them on in @BotFather and call bot-connection/resume without the token. Other 409 codes refuse the connection itself.",
+            "description": "BOT_SETTINGS_INCOMPLETE: right after the token the platform itself switches on the bot settings it needs (can_join_groups, can_read_all_group_messages for a bot made by hand in @BotFather, can_manage_bots for the platform bot, Bot-to-Bot Communication); this code means that it could not switch on a setting details.missing names, or that the main Mini App (has_main_web_app) is not set — the main Mini App is always the owner’s own step in @BotFather. The main Mini App URL is the tenant Mini App origin plus /miniapp, as POST /api/v1/tools/onboarding/mini-app-origin returns for channel telegram. The connection stays reserved: switch the named settings on in @BotFather and call bot-connection/resume without the token. Other 409 codes refuse the connection itself.",
             "content": {
               "application/problem+json": {
                 "schema": {
