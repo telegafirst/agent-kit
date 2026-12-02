@@ -1,4 +1,4 @@
-Generated: 2026-11-30T17:29:24.294Z
+Generated: 2026-12-02T15:16:06.221Z
 
 ## Connect TelegaFirst CRM
 1. URL MCP: https://mcp.telegafirst.com/api/v1/mcp
@@ -41,7 +41,7 @@ Read `https://telegafirst.com/auth.md` and `https://telegafirst.com/docs/authori
 ### /api/v1/payments
 - `GET /api/v1/payments` _(scopes: pull:payments)_ — List tenant payments with their related user and order ids
 - `GET /api/v1/payments/{id}` _(scopes: pull:payments)_ — Read a tenant payment by its id
-- `POST /api/v1/payments/credential-links` _(scopes: payments:config)_ — A one-time CRM link where the owner enters the provider secrets; valid 5 minutes. The answer also carries webhook_setup (what the owner sets in the provider cabinet first, with our address) and say_to_user. No secret travels through this API.
+- `POST /api/v1/payments/credential-links` _(scopes: payments:config)_ — A one-time CRM link where the owner enters the provider secrets; valid 10 minutes. The answer also carries webhook_setup (what the owner sets in the provider cabinet first, with our address) and say_to_user. No secret travels through this API.
 
 ### /api/v1/tools
 - `POST /api/v1/tools/sales/manual-sales` _(scopes: orders:write)_ — Create an unpaid CRM order in the in-progress (taken) stage: a buyer user_id with lines (catalog_id, optional combination_key, quantity, optional unit price; an event ticket line may name ticket_holders, one per ticket or null; a booking service line names its booking_slot: resource_id, start_at, optional end_at, optional guests; its add-ons go in selected_options, an add-on taken more than once with its pieces in option_quantities), or one registration_id. payment_mode is manual, invoice or deferred; the buyer receives the order card in chat. settlement records a sale already paid outside the platform as a paid order. delivery_method_id is refused until delivery reaches this path. Idempotency-Key must contain a non-whitespace character. The durable 30-day receipt is keyed by client, operation and key; replay rechecks actor admission and returns the stored result with replayed=true.

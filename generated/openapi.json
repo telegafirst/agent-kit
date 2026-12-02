@@ -62260,7 +62260,7 @@
         "tags": [
           "payments-config"
         ],
-        "description": "A one-time CRM link where the owner enters the provider secrets; valid 5 minutes. The answer also carries webhook_setup (what the owner sets in the provider cabinet first, with our address) and say_to_user. No secret travels through this API.",
+        "description": "A one-time CRM link where the owner enters the provider secrets; valid 10 minutes. The answer also carries webhook_setup (what the owner sets in the provider cabinet first, with our address) and say_to_user. No secret travels through this API.",
         "security": [
           {
             "hubApiKey": []
@@ -62297,7 +62297,7 @@
         },
         "responses": {
           "201": {
-            "description": "A one-time CRM link where the owner enters the provider secrets; valid 5 minutes. The answer also carries webhook_setup (what the owner sets in the provider cabinet first, with our address) and say_to_user. No secret travels through this API.",
+            "description": "A one-time CRM link where the owner enters the provider secrets; valid 10 minutes. The answer also carries webhook_setup (what the owner sets in the provider cabinet first, with our address) and say_to_user. No secret travels through this API.",
             "content": {
               "application/json": {
                 "schema": {
