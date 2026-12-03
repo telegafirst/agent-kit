@@ -1,4 +1,4 @@
-Generated: 2026-12-03T11:56:08.158Z
+Generated: 2026-12-03T16:00:46.013Z
 
 ## Connect TelegaFirst CRM
 1. URL MCP: https://mcp.telegafirst.com/api/v1/mcp
@@ -183,7 +183,6 @@ Read `https://telegafirst.com/auth.md` and `https://telegafirst.com/docs/authori
 - `POST /api/v1/tools/onboarding/site/retry` _(scopes: onboarding:write)_ — retryOnboardingSite
 - `POST /api/v1/tools/onboarding/tax-profile` _(scopes: onboarding:write)_ — setTaxProfile
 - `POST /api/v1/tools/onboarding/payment-provider/probe` _(scopes: payments:config)_ — probePaymentProvider
-- `POST /api/v1/tools/onboarding/billing/cancel-auto-renew` _(scopes: onboarding:write)_ — cancelAutoRenew
 - `POST /api/v1/tools/onboarding/quest-product` _(scopes: onboarding:write)_ — createQuestProduct
 - `POST /api/v1/tools/onboarding/supergroups/bind-links` _(scopes: onboarding:write)_ — issueSupergroupBindLinks
 - `POST /api/v1/tools/onboarding/supergroups/manual-request` _(scopes: onboarding:write)_ — requestManualSupergroups
