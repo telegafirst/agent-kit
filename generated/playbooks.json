@@ -959,6 +959,96 @@
           }
         }
       ]
+    },
+    {
+      "id": "channel_welcome",
+      "title": {
+        "ru": "Приветствие нового участника канала",
+        "en": "Welcome for new channel members"
+      },
+      "goal": {
+        "ru": "Человек вступил в канал или закрытый чат → бот показывает ему одному шаг с кнопкой мини-приложения → регистрация.",
+        "en": "A person joins the channel or the closed chat → the bot shows them alone a step with a mini-app button → registration."
+      },
+      "blocks": [
+        {
+          "blockId": "chain_step",
+          "role": {
+            "ru": "Один шаг-приветствие: короткий текст и одна кнопка цели (`button_target`) на мини-приложение; без задержки и без альбома.",
+            "en": "One welcome step: a short text and one goal button (`button_target`) to the mini app; no delay and no album."
+          }
+        },
+        {
+          "blockId": "crm_form",
+          "role": {
+            "ru": "Форма регистрации, которую открывает кнопка. Если форма уже есть, возьмите её.",
+            "en": "The registration form the button opens. If the form already exists, take it."
+          }
+        },
+        {
+          "blockId": "channel_welcome",
+          "role": {
+            "ru": "Привязка канала или закрытого чата, выбор шага приветствием и проверка готовности.",
+            "en": "Binding the channel or the closed chat, choosing the step as the welcome and checking readiness."
+          }
+        }
+      ],
+      "branches": [
+        {
+          "ru": "Открытый канал и закрытый чат настраиваются отдельно: у каждого свой шаг приветствия (параметр access: public или private).",
+          "en": "The open channel and the closed chat are set up separately: each has its own welcome step (the access argument: public or private)."
+        }
+      ],
+      "finals": [
+        {
+          "ru": "Регистрация в мини-приложении.",
+          "en": "Registration in the mini app."
+        }
+      ],
+      "pitfalls": [
+        {
+          "ru": "Приветствие видит только новичок и только в Telegram; в MAX и VK его нет. Доставка офлайн-пользователю не гарантируется.",
+          "en": "Only the newcomer sees the welcome, and only in Telegram; MAX and VK have none. Delivery to an offline user is not guaranteed."
+        },
+        {
+          "ru": "Callback-кнопки и переходы по тапу в чате в канале не работают; шаг-альбом отклоняется. Делайте один шаг из одного сообщения со ссылочными кнопками.",
+          "en": "Callback buttons and tap transitions do not work in a channel; an album step is refused. Build one single-message step with link buttons."
+        },
+        {
+          "ru": "Если владелец включил и родное приветствие Telegram, новичок увидит оба: скажите ему об этом.",
+          "en": "If the owner also turned on Telegram's own welcome message, the newcomer sees both: tell the owner."
+        },
+        {
+          "ru": "Ссылки на сайт, товар, запись и событие берите готовыми из ответов тулов; `t.me/…?start=` и `?startapp=` руками не собирайте.",
+          "en": "Take site, product, booking and event links ready-made from tool answers; never build `t.me/…?start=` or `?startapp=` by hand."
+        }
+      ],
+      "selfCheck": [
+        {
+          "ru": "Прочитайте каналы (`get_public_channels` или `get_private_access_channel`): в блоке welcome стоит номер шага и ready равно true; иначе причина — not_set, step_inactive, access_not_bound или channel_unsupported.",
+          "en": "Read the channels (`get_public_channels` or `get_private_access_channel`): the welcome block shows the step number and ready is true; otherwise the reason is not_set, step_inactive, access_not_bound or channel_unsupported."
+        },
+        {
+          "ru": "Прочитайте шаг (`get_chain_step`): он активен, это одно сообщение, а кнопка цели ведёт на страницу регистрации.",
+          "en": "Read the step back (`get_chain_step`): it is active, it is a single message and the goal button leads to the registration page."
+        }
+      ],
+      "exampleChain": [
+        {
+          "key": "welcome",
+          "kind": "message",
+          "entry": true,
+          "outcome": "registration",
+          "title": {
+            "ru": "Приветствие новичка",
+            "en": "Newcomer welcome"
+          },
+          "text": {
+            "ru": "Добро пожаловать! Нажмите кнопку, чтобы зарегистрироваться.",
+            "en": "Welcome! Tap the button to register."
+          }
+        }
+      ]
     }
   ],
   "blocks": [
@@ -1734,6 +1824,106 @@
         {
           "ru": "Форма на своей странице отправляется официальным скриптом, который вернул `site_form_declare`; страница на другом домене требует разрешённого Origin формы.",
           "en": "A form on your own page is submitted by the official script that `site_form_declare` returned; a page on another domain needs the form's allowed Origin."
+        }
+      ]
+    },
+    {
+      "id": "channel_welcome",
+      "title": {
+        "ru": "Приветствие и пост в канале",
+        "en": "Channel welcome and post"
+      },
+      "purpose": {
+        "ru": "Шаг цепочки в чате самого тенанта: приветствие нового участника открытого канала или закрытого чата (его видит только новичок; только Telegram) и обычный пост шага в канал (Telegram и MAX). Содержимое — готовый шаг цепочки, второго места для текста нет.",
+        "en": "A chain step in the tenant's own chat: the welcome for a new member of the open channel or the closed chat (only the newcomer sees it; Telegram only) and an ordinary post of a step into the channel (Telegram and MAX). The content is a ready chain step: there is no second place for the text."
+      },
+      "tools": [
+        {
+          "name": "get_public_channels",
+          "order": 1,
+          "requiredFields": [],
+          "note": {
+            "ru": "Читает привязку, готовность бота и блок welcome: шаг, ready и причина.",
+            "en": "Reads the binding, the bot readiness and the welcome block: the step, ready and the reason."
+          }
+        },
+        {
+          "name": "get_private_access_channel",
+          "order": 2,
+          "requiredFields": []
+        },
+        {
+          "name": "set_public_channel",
+          "order": 3,
+          "requiredFields": [
+            "channel",
+            "channel_ref"
+          ],
+          "note": {
+            "ru": "Если открытый канал ещё не привязан.",
+            "en": "When the open channel is not bound yet."
+          }
+        },
+        {
+          "name": "set_private_access_channel",
+          "order": 4,
+          "requiredFields": [
+            "channel",
+            "channel_ref"
+          ],
+          "note": {
+            "ru": "Закрытый канал или группа; бот должен быть администратором.",
+            "en": "A closed channel or group; the bot must be an administrator."
+          }
+        },
+        {
+          "name": "set_channel_welcome",
+          "order": 5,
+          "requiredFields": [
+            "access",
+            "step_id"
+          ],
+          "note": {
+            "ru": "`step_id: null` выключает приветствие.",
+            "en": "`step_id: null` turns the welcome off."
+          }
+        },
+        {
+          "name": "post_channel_step",
+          "order": 6,
+          "requiredFields": [
+            "access",
+            "channel",
+            "step_id"
+          ],
+          "note": {
+            "ru": "Публикует сразу и виден всем: только по просьбе владельца.",
+            "en": "Publishes at once and everyone sees it: only at the owner's request."
+          }
+        }
+      ],
+      "joins": {
+        "in": [
+          "steps"
+        ],
+        "out": []
+      },
+      "settings": [
+        {
+          "ru": "Приветствие уходит при каждом вступлении, в том числе повторном; свежее вступление — в пределах нескольких минут. Бот — администратор чата. Доставка офлайн-пользователю не гарантируется, сообщение может исчезнуть со временем: так ведёт себя Telegram.",
+          "en": "The welcome is sent on every join, a re-join included; a fresh join means within a few minutes. The bot is an administrator of the chat. Delivery to an offline user is not guaranteed and the message may disappear after a while: that is Telegram's behaviour."
+        },
+        {
+          "ru": "Кнопки шага в канале становятся ссылками: переходы и цели ведут в бота через ссылку платформы, обычный адрес остаётся адресом, мини-приложение открывается ссылкой. Callback-кнопки не поддерживаются. Шаг-альбом отклоняется (`CHANNEL_STEP_UNSUPPORTED`).",
+          "en": "Step buttons in a channel become links: transitions and goals lead into the bot through the platform link, a plain address stays an address, the mini app opens through a link. Callback buttons are not supported. An album step is refused (`CHANNEL_STEP_UNSUPPORTED`)."
+        },
+        {
+          "ru": "Готовность читайте из welcome: not_set, step_inactive, access_not_bound, channel_unsupported. Если включено и родное приветствие Telegram, новичок увидит оба.",
+          "en": "Read readiness from welcome: not_set, step_inactive, access_not_bound, channel_unsupported. If Telegram's own welcome message is also on, the newcomer sees both."
+        },
+        {
+          "ru": "Права — флаг «доступ к настройкам». Пост в VK не поддерживается.",
+          "en": "The right is the team flag \"settings access\". Posting to VK is not supported."
         }
       ]
     }

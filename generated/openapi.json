@@ -282,6 +282,12 @@
           "SITE_ACCESS_SEGMENT_INVALID",
           "SITE_ACCESS_RULE_LIMIT",
           "PUBLIC_CHANNEL_BOT_NOT_ADMIN",
+          "CHANNEL_ACCESS_NOT_BOUND",
+          "CHANNEL_STEP_NOT_FOUND",
+          "CHANNEL_STEP_UNSUPPORTED",
+          "CHANNEL_NOT_SUPPORTED",
+          "CHANNEL_BOT_LACKS_RIGHT",
+          "CHANNEL_CHAT_RESERVED",
           "SITE_PASSWORD_NOT_FOUND",
           "SITE_PASSWORD_IN_USE",
           "SITE_PASSWORD_TOO_SHORT",
@@ -16401,6 +16407,9 @@
               null
             ],
             "description": "Why the messenger could not be asked: the bot has no token, it did not answer in time, or it answered with an error."
+          },
+          "welcome": {
+            "$ref": "#/components/schemas/ChannelWelcome"
           }
         },
         "required": [
@@ -16409,6 +16418,45 @@
           "title",
           "handle",
           "url",
+          "ready",
+          "reason",
+          "welcome"
+        ],
+        "additionalProperties": false
+      },
+      "ChannelWelcome": {
+        "type": "object",
+        "properties": {
+          "step_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 2147483647,
+            "description": "The chain step sent to a newcomer; null when no welcome is set."
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "true: the next join on this messenger gets the welcome; false: see reason."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "not_set",
+              "step_inactive",
+              "access_not_bound",
+              "channel_unsupported",
+              null
+            ],
+            "description": "Why a set welcome is not ready: no step is set, the step is off or deleted, no chat is bound, or this messenger cannot send a welcome."
+          }
+        },
+        "required": [
+          "step_id",
           "ready",
           "reason"
         ],
@@ -16523,6 +16571,289 @@
         "required": [
           "outcome",
           "channel"
+        ],
+        "additionalProperties": false
+      },
+      "PrivateAccessChannel": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": [
+              "telegram",
+              "max"
+            ]
+          },
+          "channel_chat_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The title the messenger reports; null when it did not answer."
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "true: the bot reads the chat now; false: see reason."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "no_token",
+              "timeout",
+              "provider_error",
+              null
+            ],
+            "description": "Why the messenger could not be asked: the bot has no token, it did not answer in time, or it answered with an error."
+          },
+          "welcome": {
+            "$ref": "#/components/schemas/ChannelWelcome"
+          }
+        },
+        "required": [
+          "channel",
+          "channel_chat_id",
+          "title",
+          "ready",
+          "reason",
+          "welcome"
+        ],
+        "additionalProperties": false
+      },
+      "PrivateAccessChannelList": {
+        "type": "object",
+        "properties": {
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PrivateAccessChannel"
+            },
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "channels"
+        ],
+        "additionalProperties": false
+      },
+      "PrivateAccessChannelSetBody": {
+        "type": "object",
+        "properties": {
+          "channel_ref": {
+            "type": "string",
+            "pattern": "^-?[1-9]\\d{0,18}$",
+            "description": "The numeric id of the private channel or group in that messenger, as a string (a Telegram channel or supergroup id starts with -100). A private chat has no @handle."
+          }
+        },
+        "required": [
+          "channel_ref"
+        ],
+        "additionalProperties": false
+      },
+      "PrivateAccessChannelSetResult": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "connected",
+              "unchanged",
+              "unavailable"
+            ],
+            "description": "unavailable: the messenger did not answer, nothing changed; repeat the call."
+          },
+          "channel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PrivateAccessChannel"
+              },
+              {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "The chat bound after the call; null when outcome is unavailable."
+              }
+            ]
+          },
+          "replaced_channel_chat_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The chat this one replaced on the same messenger; null when none was bound."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "no_token",
+              "timeout",
+              "provider_error",
+              null
+            ],
+            "description": "Why the messenger could not be asked: the bot has no token, it did not answer in time, or it answered with an error."
+          }
+        },
+        "required": [
+          "outcome",
+          "channel",
+          "replaced_channel_chat_id",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "PrivateAccessChannelRemoveResult": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "disconnected",
+              "not_connected"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "telegram",
+              "max"
+            ]
+          }
+        },
+        "required": [
+          "outcome",
+          "channel"
+        ],
+        "additionalProperties": false
+      },
+      "ChannelWelcomeSetBody": {
+        "type": "object",
+        "properties": {
+          "step_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 2147483647,
+            "description": "The chain step a newcomer is greeted with (the id from list_chain_steps); null clears the welcome."
+          }
+        },
+        "required": [
+          "step_id"
+        ],
+        "additionalProperties": false
+      },
+      "ChannelWelcomeSetResult": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "description": "Which of the two chats: `public` — the public channel, `private` — the private access channel or group."
+          },
+          "welcome": {
+            "$ref": "#/components/schemas/ChannelWelcome"
+          }
+        },
+        "required": [
+          "access",
+          "welcome"
+        ],
+        "additionalProperties": false
+      },
+      "ChannelPostBody": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "description": "Which of the two chats: `public` — the public channel, `private` — the private access channel or group."
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "telegram",
+              "max"
+            ],
+            "description": "The messenger to post in. VK is not supported."
+          },
+          "step_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "description": "The chain step to post (the id from list_chain_steps). One message, not an album."
+          },
+          "request_key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "description": "Pass the same key when retrying the same post: a repeat with the key posts nothing twice. Letters, digits, `_` and `-`, up to 64."
+          }
+        },
+        "required": [
+          "access",
+          "channel",
+          "step_id"
+        ],
+        "additionalProperties": false
+      },
+      "ChannelPostResult": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "posted"
+            ]
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "description": "Which of the two chats: `public` — the public channel, `private` — the private access channel or group."
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "telegram",
+              "max"
+            ]
+          },
+          "channel_message_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The id the messenger gave the posted message; null when it returned none."
+          }
+        },
+        "required": [
+          "outcome",
+          "access",
+          "channel",
+          "channel_message_id"
         ],
         "additionalProperties": false
       },
@@ -87869,7 +88200,7 @@
             }
           },
           "422": {
-            "description": "PUBLIC_CHANNEL_BOT_NOT_ADMIN: the bot is not an administrator of the channel, or no such channel exists (the id or @handle names none); INVALID_INPUT: the messenger is not enabled, or it addresses a channel by id only and channel_ref is an @handle",
+            "description": "PUBLIC_CHANNEL_BOT_NOT_ADMIN: the bot is not an administrator of the channel, or no such channel exists (the id or @handle names none); CHANNEL_CHAT_RESERVED: the channel is an operator supergroup of this business or its private access chat; INVALID_INPUT: the messenger is not enabled, or it addresses a channel by id only and channel_ref is an @handle",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -87956,6 +88287,463 @@
           },
           "403": {
             "description": "INSUFFICIENT_SCOPE: public-channel:* (a member needs the settings permission)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMIT_EXCEEDED or RATE_LIMIT_UNAVAILABLE",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tools/private-access-channels": {
+      "get": {
+        "operationId": "listPrivateAccessChannels",
+        "tags": [
+          "public-channels"
+        ],
+        "security": [
+          {
+            "hubApiKey": []
+          },
+          {
+            "hubBearer": []
+          }
+        ],
+        "summary": "List and check the private access channel or group of each messenger",
+        "description": "For each bound chat: whether the business bot reads it now (`ready`) and, when not, why (`reason`), plus its welcome setting. A messenger with no bound chat is absent; VK has no private access chat.",
+        "x-required-scopes": [
+          "private-channel:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "The bound private chats",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivateAccessChannelList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_API_KEY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "INSUFFICIENT_SCOPE: private-channel:* (a member needs the settings permission)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMIT_EXCEEDED or RATE_LIMIT_UNAVAILABLE",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tools/private-access-channels/{channel}": {
+      "post": {
+        "operationId": "setPrivateAccessChannel",
+        "tags": [
+          "public-channels"
+        ],
+        "security": [
+          {
+            "hubApiKey": []
+          },
+          {
+            "hubBearer": []
+          }
+        ],
+        "summary": "Bind the private access channel or group of one messenger",
+        "description": "`channel_ref` is the numeric id of the chat in that messenger; a private chat has no @handle. The business bot of that messenger must be an administrator of the chat (on Telegram with the rights to invite and to ban users); it is checked before anything changes. `outcome: unavailable` — the messenger did not answer and nothing changed.",
+        "x-required-scopes": [
+          "private-channel:write"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "telegram",
+                "max"
+              ]
+            },
+            "required": true,
+            "name": "channel",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrivateAccessChannelSetBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Bound, unchanged or not checked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivateAccessChannelSetResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR: unknown messenger (VK has no private access chat), or a channel_ref that is not a signed decimal id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_API_KEY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "INSUFFICIENT_SCOPE: private-channel:* (a member needs the settings permission)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CHANNEL_BOT_LACKS_RIGHT: the bot is not an administrator of the chat, lacks the rights to invite and to ban users, or no such chat exists; CHANNEL_CHAT_RESERVED: the chat is an operator supergroup of this business or its public access chat; CHANNEL_NOT_SUPPORTED: the messenger is not enabled; INVALID_INPUT: channel_ref is not a 64-bit id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMIT_EXCEEDED or RATE_LIMIT_UNAVAILABLE",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "removePrivateAccessChannel",
+        "tags": [
+          "public-channels"
+        ],
+        "security": [
+          {
+            "hubApiKey": []
+          },
+          {
+            "hubBearer": []
+          }
+        ],
+        "summary": "Unbind the private access channel or group of one messenger",
+        "description": "Buyers of a paid offer are no longer let in on that messenger until a chat is bound again. `not_connected` — nothing was bound.",
+        "x-required-scopes": [
+          "private-channel:write"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "telegram",
+                "max"
+              ]
+            },
+            "required": true,
+            "name": "channel",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Unbound or nothing to unbind",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivateAccessChannelRemoveResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR: unknown messenger",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_API_KEY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "INSUFFICIENT_SCOPE: private-channel:* (a member needs the settings permission)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMIT_EXCEEDED or RATE_LIMIT_UNAVAILABLE",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tools/channel-welcomes/{access}": {
+      "put": {
+        "operationId": "setChannelWelcome",
+        "tags": [
+          "public-channels"
+        ],
+        "security": [
+          {
+            "hubApiKey": []
+          },
+          {
+            "hubBearer": []
+          }
+        ],
+        "summary": "Set or clear the welcome a newcomer sees",
+        "description": "`step_id` is a chain step, or null to clear. Each time a person joins the chat, the bot sends the step as a message only the newcomer sees. Telegram only. The step is one message, not an album; its buttons become links (callback and web_app buttons are dropped, a mini app opens through a link). Delivery to an offline person is not guaranteed. The `private` access also needs the `private-channel:write` scope.",
+        "x-required-scopes": [
+          "public-channel:write"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public",
+                "private"
+              ],
+              "description": "Which of the two chats: `public` — the public channel, `private` — the private access channel or group."
+            },
+            "required": true,
+            "description": "Which of the two chats: `public` — the public channel, `private` — the private access channel or group.",
+            "name": "access",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelWelcomeSetBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The welcome setting after the call",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelWelcomeSetResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR: unknown access, or a step_id that is not a positive integer or null",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_API_KEY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "INSUFFICIENT_SCOPE: public-channel:write, and private-channel:write for the private access (a member needs the settings permission)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CHANNEL_ACCESS_NOT_BOUND: no chat is bound for this access on this messenger; CHANNEL_STEP_NOT_FOUND: no active chain step with this id; CHANNEL_STEP_UNSUPPORTED: the step is an album or has no content; CHANNEL_NOT_SUPPORTED: this messenger cannot do this; CHANNEL_BOT_LACKS_RIGHT: the bot is not an administrator of the chat or lacks the right",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMIT_EXCEEDED or RATE_LIMIT_UNAVAILABLE",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tools/channel-posts": {
+      "post": {
+        "operationId": "postChannelStep",
+        "tags": [
+          "public-channels"
+        ],
+        "security": [
+          {
+            "hubApiKey": []
+          },
+          {
+            "hubBearer": []
+          }
+        ],
+        "summary": "Post a chain step into a chat of the business",
+        "description": "Publishes the step as an ordinary message everyone in the chat sees, on Telegram or MAX (VK is not supported). The step is one message, not an album; its buttons become links. Every call posts a new message; to retry a call whose answer was lost, send the same `request_key` so the same post is not sent twice. `channel_message_id` is the id the messenger gave the message. The `private` access also needs the `private-channel:write` scope.",
+        "x-required-scopes": [
+          "public-channel:write"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelPostBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Posted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelPostResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR: unknown access or messenger, or a step_id that is not a positive integer",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_API_KEY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "INSUFFICIENT_SCOPE: public-channel:write, and private-channel:write for the private access (a member needs the settings permission)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CHANNEL_ACCESS_NOT_BOUND: no chat is bound for this access on this messenger; CHANNEL_STEP_NOT_FOUND: no active chain step with this id; CHANNEL_STEP_UNSUPPORTED: the step is an album or has no content; CHANNEL_NOT_SUPPORTED: this messenger cannot do this; CHANNEL_BOT_LACKS_RIGHT: the bot is not an administrator of the chat or lacks the right",
             "content": {
               "application/problem+json": {
                 "schema": {

@@ -83,6 +83,7 @@ For an AI host that exposes attachments as short-lived HTTPS URLs, use `media_im
 | Set up a bookable service with length, price ladder and add-ons, or place a booking | [Booking service](references/booking-service.md) |
 | Manage partner links, balance, and a payout request                | [Partner programme](references/partner-program.md)                     |
 | Remind visitors of a site page who left without acting             | [Site page nudge](references/site-page-nudge.md)                       |
+| Greet new members of the owner's channel or post a funnel step into it, or bind the private access | [Channel welcome and posts](references/channels-welcome-and-post.md) |
 | Start a simple business site from scratch                          | Use `telegafirst-onboarding-site-in-a-minute`                          |
 
 ## Completion standard

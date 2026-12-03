@@ -2,6 +2,11 @@
 
 ## Agent-facing changes
 
+### 1.0.43 — 2026-12-02
+
+- Каналы: публикация в MAX принимает шаг с текстом; шаг с GIF, стикером или видеосообщением («кружком») отклоняется отказом CHANNEL_STEP_UNSUPPORTED.
+- Каналы: бот владельца приветствует нового участника публичного канала или закрытого чата шагом воронки, который видит только он (только Telegram), и публикует подготовленный шаг в канал как обычный пост (Telegram и MAX). Новые инструменты: `get_private_access_channel`, `set_private_access_channel`, `remove_private_access_channel` (закрытый доступ теперь привязывается через агента), `set_channel_welcome` и `post_channel_step`; `get_public_channels`, `set_public_channel` и `remove_public_channel` отдают в каждом канале блок welcome (step_id, ready, reason). Права — флаг «доступ к настройкам». Отказы несут рецепты: CHANNEL_ACCESS_NOT_BOUND, CHANNEL_STEP_NOT_FOUND, CHANNEL_STEP_UNSUPPORTED, CHANNEL_NOT_SUPPORTED, CHANNEL_BOT_LACKS_RIGHT, CHANNEL_CHAT_RESERVED (чат уже занят супергруппой операторов или вторым чатом доступа). `post_channel_step` принимает необязательный request_key: повтор с тем же ключом не публикует пост второй раз. Новая справка навыка — references/channels-welcome-and-post.md; новый сценарий в каталоге — приветствие нового участника канала кнопкой мини-приложения.
+
 ### 1.0.42 — 2026-11-30
 
 - Подключение бота: сразу после токена платформа сама включает нужные настройки бота — вход в группы, выключенный Group Privacy (у бота, созданного вручную в @BotFather), общение бота с ботами (Bot-to-Bot). Владельцу в @BotFather остаётся главное мини-приложение (и необязательный Direct Link). `BOT_SETTINGS_INCOMPLETE` от `register_existing_bot` и `resume_bot_connection` теперь означает, что платформа не смогла включить настройку из details.missing автоматически или что главное мини-приложение не задано; прежний ручной путь в @BotFather остаётся запасным, повтор `resume_bot_connection` включает настройки заново.
