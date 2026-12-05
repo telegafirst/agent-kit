@@ -1,4 +1,4 @@
-Generated: 2026-12-03T16:00:46.013Z
+Generated: 2026-12-05T16:54:46.124Z
 
 ## Connect TelegaFirst CRM
 1. URL MCP: https://mcp.telegafirst.com/api/v1/mcp
@@ -249,7 +249,7 @@ Read `https://telegafirst.com/auth.md` and `https://telegafirst.com/docs/authori
 - `GET /api/v1/catalog` _(scopes: catalog:read)_ — listCatalog
 - `GET /api/v1/catalog/search` _(scopes: catalog:read)_ — Structured search over what a buyer can see (switched on, listed, showcase scope): words in the title or description, categories, a price range in one currency, availability, five sorts. One page per call; follow next_cursor. A page filtered by availability can be empty while has_more is true.
 - `GET /api/v1/catalog/{id}` _(scopes: catalog:read)_ — getCatalogItem
-- `PATCH /api/v1/catalog/{id}` _(scopes: catalog:write)_ — Requires an API key credential, supplied in X-Api-Key or Authorization: Bearer tgf_*. Surface-session JWT credentials are not accepted for this operation.
+- `PATCH /api/v1/catalog/{id}` _(scopes: catalog:write)_ — Requires an API key credential, supplied in X-Api-Key or Authorization: Bearer tgf_*. Surface-session JWT credentials are not accepted for this operation. One request writes one kind of setting: the operational settings (limits, deferred payment, subscription, access, button targets and looks, sort) are sent apart from the content, price and publication_mode fields, and a body mixing the two is refused with 422. The Idempotency-Key header is required on both, but only the content, price and publication_mode writes keep a durable command receipt and replay it; an operational write keeps none: the If-Match version is its only fence, and a retry whose values the item already holds answers 200 with the current detail.
 - `DELETE /api/v1/catalog/{id}` _(scopes: catalog:write)_ — Soft delete: the item leaves the showcase, storefront and listings and can no longer be bought; existing orders keep their own item snapshot. A repeat answers deleted:true again. Undo with content publish intent RESTORE; to pause sales only, PATCH is_active:false. Requires an API key credential, supplied in X-Api-Key or Authorization: Bearer tgf_*.
 
 ### /api/v1/events

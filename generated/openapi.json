@@ -2622,6 +2622,369 @@
             },
             "additionalProperties": false
           },
+          "sort": {
+            "type": "integer"
+          },
+          "is_deferred_payment": {
+            "type": "boolean"
+          },
+          "requires_delivery": {
+            "type": "boolean"
+          },
+          "is_subscription": {
+            "type": "boolean"
+          },
+          "subscription_period_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "purchase_limit_per_user": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "purchase_limit_global": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "is_private_access": {
+            "type": "boolean"
+          },
+          "is_public_subscription_required": {
+            "type": "boolean"
+          },
+          "button_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "button_target": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "delivery_message"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "url"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "web_app"
+                    ]
+                  },
+                  "web_app_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "web_app_url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "section_root"
+                    ]
+                  },
+                  "section": {
+                    "type": "string",
+                    "enum": [
+                      "catalog",
+                      "booking",
+                      "events"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "section"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "deeplink"
+                    ]
+                  },
+                  "entity_type": {
+                    "type": "string",
+                    "enum": [
+                      "product",
+                      "catalog_group",
+                      "menu_group",
+                      "event",
+                      "resource",
+                      "chain_step",
+                      "marketing_campaign",
+                      "marketing_link",
+                      "form",
+                      "site_page"
+                    ]
+                  },
+                  "entity_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "kind",
+                  "entity_type",
+                  "entity_id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delivery_button_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delivery_button_target": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "delivery_message"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "url"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "web_app"
+                    ]
+                  },
+                  "web_app_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "web_app_url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "section_root"
+                    ]
+                  },
+                  "section": {
+                    "type": "string",
+                    "enum": [
+                      "catalog",
+                      "booking",
+                      "events"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "section"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "deeplink"
+                    ]
+                  },
+                  "entity_type": {
+                    "type": "string",
+                    "enum": [
+                      "product",
+                      "catalog_group",
+                      "menu_group",
+                      "event",
+                      "resource",
+                      "chain_step",
+                      "marketing_campaign",
+                      "marketing_link",
+                      "form",
+                      "site_page"
+                    ]
+                  },
+                  "entity_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "kind",
+                  "entity_type",
+                  "entity_id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "button_style": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "primary",
+              "success",
+              "danger",
+              null
+            ]
+          },
+          "button_icon_custom_emoji_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "list_button_style": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "primary",
+              "success",
+              "danger",
+              null
+            ]
+          },
+          "list_button_icon_custom_emoji_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "delivery_button_style": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "primary",
+              "success",
+              "danger",
+              null
+            ]
+          },
+          "delivery_button_icon_custom_emoji_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "publication_mode": {
+            "type": "string",
+            "enum": [
+              "chat_published",
+              "catalog_only",
+              "hidden",
+              "archived"
+            ]
+          },
           "public_url": {
             "type": [
               "string",
@@ -3618,6 +3981,376 @@
             },
             "additionalProperties": false,
             "description": "Ids of the product in outside systems, replaced whole: {getcourse: {offer_id}} — the GetCourse offer (digits) the GetCourse payment link and CRM deal name instead of the title. null or {} clears."
+          },
+          "publication_mode": {
+            "type": "string",
+            "enum": [
+              "chat_published",
+              "catalog_only",
+              "hidden",
+              "archived"
+            ]
+          },
+          "sort": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "is_deferred_payment": {
+            "type": "boolean"
+          },
+          "requires_delivery": {
+            "type": "boolean"
+          },
+          "is_subscription": {
+            "type": "boolean"
+          },
+          "subscription_period_days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 365
+          },
+          "purchase_limit_per_user": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "purchase_limit_global": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "is_private_access": {
+            "type": "boolean"
+          },
+          "is_public_subscription_required": {
+            "type": "boolean"
+          },
+          "button_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100
+          },
+          "button_target": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "delivery_message"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "url"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "web_app"
+                    ]
+                  },
+                  "web_app_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "web_app_url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "section_root"
+                    ]
+                  },
+                  "section": {
+                    "type": "string",
+                    "enum": [
+                      "catalog",
+                      "booking",
+                      "events"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "section"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "deeplink"
+                    ]
+                  },
+                  "entity_type": {
+                    "type": "string",
+                    "enum": [
+                      "product",
+                      "catalog_group",
+                      "menu_group",
+                      "event",
+                      "resource",
+                      "chain_step",
+                      "marketing_campaign",
+                      "marketing_link",
+                      "form",
+                      "site_page"
+                    ]
+                  },
+                  "entity_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "kind",
+                  "entity_type",
+                  "entity_id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delivery_button_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100
+          },
+          "delivery_button_target": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "delivery_message"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "url"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "web_app"
+                    ]
+                  },
+                  "web_app_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "web_app_url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "section_root"
+                    ]
+                  },
+                  "section": {
+                    "type": "string",
+                    "enum": [
+                      "catalog",
+                      "booking",
+                      "events"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "section"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "deeplink"
+                    ]
+                  },
+                  "entity_type": {
+                    "type": "string",
+                    "enum": [
+                      "product",
+                      "catalog_group",
+                      "menu_group",
+                      "event",
+                      "resource",
+                      "chain_step",
+                      "marketing_campaign",
+                      "marketing_link",
+                      "form",
+                      "site_page"
+                    ]
+                  },
+                  "entity_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "kind",
+                  "entity_type",
+                  "entity_id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "button_style": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "primary",
+              "success",
+              "danger",
+              null
+            ]
+          },
+          "button_icon_custom_emoji_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "list_button_style": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "primary",
+              "success",
+              "danger",
+              null
+            ]
+          },
+          "list_button_icon_custom_emoji_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "delivery_button_style": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "primary",
+              "success",
+              "danger",
+              null
+            ]
+          },
+          "delivery_button_icon_custom_emoji_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 32
           }
         },
         "additionalProperties": false
@@ -7705,7 +8438,7 @@
                       "additionalProperties": false
                     }
                   ],
-                  "description": "Entity fields for the chosen target_topic. Each topic admits its OWN shape; a mismatch is rejected."
+                  "description": "Entity fields for the chosen target_topic. Each topic admits its OWN shape; a mismatch is rejected. For catalog, config is for intent CREATE only: REPLACE / RESTORE with a config is refused — change the settings of an existing item with update_catalog_item."
                 },
                 "replace_target": {
                   "type": "object",
@@ -90974,7 +91707,7 @@
       },
       "patch": {
         "operationId": "patchCatalogItem",
-        "description": "Requires an API key credential, supplied in X-Api-Key or Authorization: Bearer tgf_*. Surface-session JWT credentials are not accepted for this operation.",
+        "description": "Requires an API key credential, supplied in X-Api-Key or Authorization: Bearer tgf_*. Surface-session JWT credentials are not accepted for this operation. One request writes one kind of setting: the operational settings (limits, deferred payment, subscription, access, button targets and looks, sort) are sent apart from the content, price and publication_mode fields, and a body mixing the two is refused with 422. The Idempotency-Key header is required on both, but only the content, price and publication_mode writes keep a durable command receipt and replay it; an operational write keeps none: the If-Match version is its only fence, and a retry whose values the item already holds answers 200 with the current detail.",
         "x-idempotency": "durable-receipt",
         "security": [
           {
