@@ -77,6 +77,7 @@ For an AI host that exposes attachments as short-lived HTTPS URLs, use `media_im
 | Make a funnel that moves users without button presses, with timeouts and an offer window | [Proactive auto-funnel](references/auto-funnel.md) |
 | Triage unanswered dialogs, draft replies for approval, report on operators | [Operator assistant](references/operator-assistant.md) |
 | Send a mailing, greeting or offer to many users: a personal text for each by default; one heavy file to many users | [Personal batch first](references/heavy-file-broadcast.md) |
+| Sell a product to one person, make a personal offer, or record a sale paid outside the platform | [Sell to one buyer](references/sell-to-one-buyer.md) |
 | Diagnose a silent bot, payment, domain, or unanswered conversation | [Support and operations](references/support-and-ops.md)                |
 | Build a registration-to-offer webinar funnel                       | [Webinar funnel](references/funnel-launch-webinar.md)                  |
 | Build an event funnel ending in online booking                     | [Event with online booking](references/funnel-event-online-booking.md) |

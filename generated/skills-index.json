@@ -2,16 +2,16 @@
   {
     "name": "telegafirst-admin",
     "description": "Use when configuring, operating, or improving a TelegaFirst AI front office: offers, events, funnels, support, partner work, and customer communications.",
-    "version": "1.0.43",
-    "digest": "sha256:26867b19c8f4ef13594f9c57b01e4ea6aa6055ec19aeac91a51885087d1486e9",
+    "version": "1.0.44",
+    "digest": "sha256:232618441a5439c5814fdb8b1f4eff9424fd78ea0b49a370e86eea83f2048ae1",
     "type": "archive",
     "url": "https://mcp.telegafirst.com/api/v1/external/skills/telegafirst-admin.zip"
   },
   {
     "name": "telegafirst-onboarding-site-in-a-minute",
     "description": "Use when launching a small TelegaFirst business site quickly: connect a domain, prepare pages, publish a complete bundle, and check the result.",
-    "version": "1.0.43",
-    "digest": "sha256:23462c74be0166d6d4615ff3d15b8b4549fe70f1fc538fd63156d539df9f4fa8",
+    "version": "1.0.44",
+    "digest": "sha256:9a29ae3a0f1f22842e4b76c3dcefeddbf8ff8e248064de7262a86e80f28caa0c",
     "type": "archive",
     "url": "https://mcp.telegafirst.com/api/v1/external/skills/telegafirst-onboarding-site-in-a-minute.zip"
   }
