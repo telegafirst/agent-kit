@@ -1,4 +1,4 @@
-Generated: 2026-12-05T23:18:29.945Z
+Generated: 2026-12-06T16:48:43.222Z
 
 ## Connect TelegaFirst CRM
 1. URL MCP: https://mcp.telegafirst.com/api/v1/mcp

@@ -46671,6 +46671,11 @@
             "minimum": 1,
             "maximum": 2147483647
           },
+          "payment_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
           "amount": {
             "type": "string"
           },
@@ -46702,6 +46707,11 @@
             ]
           },
           "order_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "payment_id": {
             "type": "integer",
             "minimum": 1,
             "maximum": 2147483647
@@ -46774,6 +46784,11 @@
                     "additionalProperties": false
                   }
                 ]
+              },
+              "payment_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
               },
               "reason": {
                 "type": "string",
