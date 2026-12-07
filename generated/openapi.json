@@ -109,6 +109,8 @@
           "CATEGORY_HAS_CHILDREN",
           "EVENT_SEATS_BELOW_HELD",
           "EVENT_HALL_CONFLICT",
+          "CATALOG_ITEM_HAS_NO_CARD",
+          "CATALOG_SCOPE_IN_USE",
           "SEAT_TAKEN",
           "SEAT_GROUP_PARTIAL",
           "ONE_VISIT_PER_ORDER",
@@ -319,6 +321,7 @@
           "PROMO_CODE_USAGE_EXHAUSTED",
           "PROMO_CODE_NOT_APPLICABLE",
           "CATALOG_PUBLICATION_MODE_INCOMPATIBLE",
+          "CATALOG_WRONG_SCOPE",
           "HOLDER_INCOMPLETE",
           "EVENT_TIER_REQUIRED",
           "EVENT_APPLICATION_PENDING",
@@ -2623,6 +2626,14 @@
             },
             "additionalProperties": false
           },
+          "catalog_scope": {
+            "type": "string",
+            "enum": [
+              "catalog",
+              "event",
+              "booking"
+            ]
+          },
           "sort": {
             "type": "integer"
           },
@@ -3990,6 +4001,14 @@
               "catalog_only",
               "hidden",
               "archived"
+            ]
+          },
+          "catalog_scope": {
+            "type": "string",
+            "enum": [
+              "catalog",
+              "event",
+              "booking"
             ]
           },
           "sort": {
@@ -7196,6 +7215,13 @@
                             "purchase_limit_per_user": {
                               "type": "integer",
                               "minimum": 1
+                            },
+                            "catalog_scope": {
+                              "type": "string",
+                              "enum": [
+                                "catalog",
+                                "event"
+                              ]
                             }
                           },
                           "additionalProperties": false
