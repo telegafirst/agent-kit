@@ -1167,8 +1167,8 @@
             "step_id"
           ],
           "note": {
-            "ru": "Шаг оффера: `timeout_minutes`, `timeout_next_step_id`, `timeout_condition`.",
-            "en": "The offer step: `timeout_minutes`, `timeout_next_step_id`, `timeout_condition`."
+            "ru": "Шаг оффера: `timeout_minutes`, `timeout_next_step_id`, `timeout_condition`; с оплатой — `goal`, `goal_next_step_id`, `unpaid_next_step_id`.",
+            "en": "The offer step: `timeout_minutes`, `timeout_next_step_id`, `timeout_condition`; with payment — `goal`, `goal_next_step_id`, `unpaid_next_step_id`."
           }
         }
       ],
@@ -1188,6 +1188,10 @@
         {
           "ru": "Ось 3 на шаге оффера: `timeout_condition: {kind: \"no_paid_purchase_since_offer\"}` вместе с `timeout_minutes` и `timeout_next_step_id`. Платная покупка внутри окна гасит таймер; без покупки юзер идёт на следующий шаг (чаще всего — приглашение на консультацию).",
           "en": "Axis 3 on the offer step: `timeout_condition: {kind: \"no_paid_purchase_since_offer\"}` together with `timeout_minutes` and `timeout_next_step_id`. A paid purchase inside the window cancels the timer; with no purchase the user moves to the next step (usually an invitation to a consultation)."
+        },
+        {
+          "ru": "Шаг-предложение с оплатой (вместо оси 3): `goal: \"order_paid\"` и кнопка-товар `button_target: {kind: \"deeplink\", entity_type: \"product\", entity_id: <id товара>}`. `goal_next_step_id` — шаг, куда идёт прогон, когда покупатель оплатил (для товара с отложенной оплатой или бесплатного — когда создал заказ). `unpaid_next_step_id` — шаг-напоминание: если по этому товару создан заказ с мгновенной оплатой и он не оплачен, таймер ведёт сюда, и шаг приходит ответом на карточку заказа; нужны `timeout_minutes`, `timeout_next_step_id` и пустой `timeout_condition`. У шагов-напоминаний `goal` не ставьте (`null`), а их `timeout_next_step_id` возвращайте в основной путь. Ошибка рёбер — `CHAIN_STEP_OUTCOME_EDGE_INVALID`. Встроенное AI-напоминание о неоплаченном заказе есть только с AI-менеджером; на Starter напоминание делайте так.",
+          "en": "The paid offer step (instead of axis 3): `goal: \"order_paid\"` and a product button `button_target: {kind: \"deeplink\", entity_type: \"product\", entity_id: <product id>}`. `goal_next_step_id` is where the run goes when the buyer has paid (for a deferred-payment or free product — when the order is created). `unpaid_next_step_id` is the reminder step: if an instant-payment order for this product was created and is unpaid, the timer sends the run there and the step arrives as a reply to the order card; it needs `timeout_minutes`, `timeout_next_step_id` and no `timeout_condition`. Leave `goal` unset (`null`) on the reminder steps and end their `timeout_next_step_id` back in the main path. Broken edges are refused with `CHAIN_STEP_OUTCOME_EDGE_INVALID`. The built-in AI reminder about an unpaid order exists only with the AI Manager; on Starter make the reminder this way."
         },
         {
           "ru": "Кнопку «Купить» ведите на готовый `buy_url` товара, а не на собранную руками ссылку. Текст «Оплата прошла» и статусы заказа платформа рисует сама: шаги для них не создавайте.",

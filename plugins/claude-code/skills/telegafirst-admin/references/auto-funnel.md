@@ -20,6 +20,15 @@ They are two independent timers.
 - Example: delete after 10 minutes, nudge after 20. There is no rule that the lifetime must be at least the timeout.
 - delete_prev_if_unengaged removes the previous card at the moment the timeout fires, if that card got no reaction.
 
+## The paid offer step
+
+An offer step is a step with a goal and a product button: goal order_paid and a button whose target is {kind: deeplink, entity_type: product, entity_id: the product id}. Two edges route its run, both step ids of the same chain, set with `update_chain_step` (`null` clears).
+
+- goal_next_step_id: where the run goes when the buyer completes the target action (paid for an instant-payment product, order created for a deferred or free one). Set it to the next stage.
+- unpaid_next_step_id: the reminder branch. On the timer, if an instant-payment order for this product was created and is not paid, the run goes to this step and it arrives as a reply to the order card. It needs goal order_paid, timeout_minutes above 0, timeout_next_step_id and no timeout_condition; timeout_next_step_id stays the fallback when no order is waiting.
+
+Reminder steps carry goal null and end with timeout_next_step_id back into the main path. Edges that break the rules are refused with CHAIN_STEP_OUTCOME_EDGE_INVALID. The built-in AI reminder about an unpaid order exists only with the AI Manager; on Starter the owner gets this recipe instead.
+
 ## A form is a transition
 
 A CRM form bound to a step moves the run into a branch by the answers (`site_form_declare` with variants and default_step_id). It works only when the form has a next step. A user who never fills the form is caught by the ordinary timeout of the step that carries the form; there is no separate form timeout.
