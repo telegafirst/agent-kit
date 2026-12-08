@@ -1,8 +1,8 @@
 {
-  "version": "1.0.46",
-  "pack_sha": "4c9ca7ceda68d7a213994bc5e4d51f763f50f4edcadb3c57b933f4cf44c4bfc2",
-  "generated_at": "2026-12-07T22:57:03.207Z",
-  "platform_version": "1.0.204",
+  "version": "1.0.47",
+  "pack_sha": "0f2141e2658bc24743b3d3090a8d97f0db0525faf0b8746e40d5cdde0ef643b1",
+  "generated_at": "2026-12-08T21:12:39.529Z",
+  "platform_version": "1.0.207",
   "skills": [
     {
       "name": "telegafirst-admin",
@@ -10,17 +10,17 @@
         "name": "telegafirst-admin",
         "description": "Use when configuring, operating, or improving a TelegaFirst AI front office: offers, events, funnels, support, partner work, and customer communications.",
         "metadata": {
-          "version": "1.0.46",
-          "sha": "4c9ca7ceda68d7a213994bc5e4d51f763f50f4edcadb3c57b933f4cf44c4bfc2"
+          "version": "1.0.47",
+          "sha": "0f2141e2658bc24743b3d3090a8d97f0db0525faf0b8746e40d5cdde0ef643b1"
         }
       },
-      "digest": "sha256:4ca6f0422914aed61e66f47dfda77e8e85f990746738ac441b2f7e9c7c2ac637",
+      "digest": "sha256:f9a6156cca18b599867b6612214ac1da7975a7f2e9ed179ee3fc72da45977871",
       "zip": "telegafirst-admin.zip",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "5cb96396d1b6ad7e60b94977283f6bcb7afc5cd04a866bf1ca0d1fc0a7533bb2",
-          "bytes": 13692
+          "sha256": "0e1c05f51763d115c83c80bf0111253d1141d2d70b534ef18d751f40bb146e00",
+          "bytes": 14053
         },
         {
           "path": "references/auto-funnel.md",
@@ -90,16 +90,16 @@
         "name": "telegafirst-onboarding-site-in-a-minute",
         "description": "Use when launching a small TelegaFirst business site quickly: connect a domain, prepare pages, publish a complete bundle, and check the result.",
         "metadata": {
-          "version": "1.0.46",
-          "sha": "4c9ca7ceda68d7a213994bc5e4d51f763f50f4edcadb3c57b933f4cf44c4bfc2"
+          "version": "1.0.47",
+          "sha": "0f2141e2658bc24743b3d3090a8d97f0db0525faf0b8746e40d5cdde0ef643b1"
         }
       },
-      "digest": "sha256:83aba86db78bfb449ca682d4304a4a0ffdd2ee00f8d15a8f19321cd97b0dde53",
+      "digest": "sha256:cb6492a4e89da777c134d8e801431b48d60978ddfef2744648a95b0317c59550",
       "zip": "telegafirst-onboarding-site-in-a-minute.zip",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "ba67ef88e0aa32c99a7e7bbcfadf10468d1df4bcf41bd667c87557df7c64c1a8",
+          "sha256": "3d4d4c53b34240d938e5a05278c7ec860c4c1775dddaf68598067b8c7c48f363",
           "bytes": 7779
         },
         {

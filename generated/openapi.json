@@ -13223,6 +13223,18 @@
               "null"
             ]
           },
+          "test_mode": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "public_settings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
           "webhook_url": {
             "type": "string"
           },
@@ -48068,6 +48080,10 @@
             "type": "string",
             "format": "uri"
           },
+          "browser_url": {
+            "type": "string",
+            "format": "uri"
+          },
           "expires_at": {
             "type": "string"
           },
@@ -48086,6 +48102,7 @@
         },
         "required": [
           "url",
+          "browser_url",
           "expires_at",
           "status",
           "webhook_setup",
@@ -62428,7 +62445,7 @@
         "tags": [
           "payments-config"
         ],
-        "description": "A one-time CRM link where the owner enters the provider secrets; valid 10 minutes. The answer also carries webhook_setup (what the owner sets in the provider cabinet first, with our address) and say_to_user. No secret travels through this API.",
+        "description": "A one-time link where the owner enters the provider secrets; valid 10 minutes. url opens in the installed Telegram with no sign-in; browser_url is the fallback for a device without Telegram and needs a sign-in. The answer also carries webhook_setup (what the owner sets in the provider cabinet first, with our address) and say_to_user. No secret travels through this API.",
         "security": [
           {
             "hubApiKey": []
@@ -62465,7 +62482,7 @@
         },
         "responses": {
           "201": {
-            "description": "A one-time CRM link where the owner enters the provider secrets; valid 10 minutes. The answer also carries webhook_setup (what the owner sets in the provider cabinet first, with our address) and say_to_user. No secret travels through this API.",
+            "description": "A one-time link where the owner enters the provider secrets; valid 10 minutes. url opens in the installed Telegram with no sign-in; browser_url is the fallback for a device without Telegram and needs a sign-in. The answer also carries webhook_setup (what the owner sets in the provider cabinet first, with our address) and say_to_user. No secret travels through this API.",
             "content": {
               "application/json": {
                 "schema": {

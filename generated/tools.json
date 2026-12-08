@@ -49,7 +49,7 @@
     ],
     "risk": "write",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "add_comment",
@@ -181,7 +181,7 @@
     ],
     "risk": "write",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "analyze_business_performance",
@@ -222,7 +222,7 @@
     ],
     "risk": "read",
     "domain": "analytics",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "approve_event_registration",
@@ -327,7 +327,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "assign_catalog_item_to_group",
@@ -399,7 +399,7 @@
     ],
     "risk": "write",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_assign_resource",
@@ -582,7 +582,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_cancel",
@@ -763,7 +763,7 @@
     ],
     "risk": "destructive",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_connect_resource_calendar",
@@ -824,7 +824,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_copy_resource_schedule_month",
@@ -919,7 +919,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_create",
@@ -1183,7 +1183,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_create_resource",
@@ -1949,7 +1949,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_create_resource_schedule",
@@ -2183,7 +2183,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_create_service",
@@ -2766,7 +2766,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_delete_resource",
@@ -2826,7 +2826,7 @@
     ],
     "risk": "destructive",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_delete_resource_schedule",
@@ -2975,7 +2975,7 @@
     ],
     "risk": "destructive",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_disconnect_resource_calendar",
@@ -3036,7 +3036,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_execute_attendance",
@@ -3209,7 +3209,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_execute_confirm",
@@ -3382,7 +3382,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_execute_overbooking",
@@ -3568,7 +3568,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_execute_price",
@@ -3771,7 +3771,7 @@
     ],
     "risk": "money",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_get_resource",
@@ -4337,7 +4337,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_get_resource_schedule",
@@ -4467,7 +4467,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_get_user_list",
@@ -4640,7 +4640,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_list",
@@ -4861,7 +4861,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_list_pending",
@@ -5047,7 +5047,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_list_resource_schedules",
@@ -5208,7 +5208,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_list_resources",
@@ -5776,7 +5776,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_list_reviews",
@@ -5952,7 +5952,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_prepare_attendance",
@@ -6039,7 +6039,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_prepare_confirm",
@@ -6117,7 +6117,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_prepare_overbooking",
@@ -6343,7 +6343,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_prepare_price",
@@ -6440,7 +6440,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_reschedule",
@@ -6614,7 +6614,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_search_availability",
@@ -6800,7 +6800,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_set_review_visibility",
@@ -6940,7 +6940,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_share_recording",
@@ -7114,7 +7114,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_update_resource",
@@ -7892,7 +7892,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_update_resource_schedule",
@@ -8135,7 +8135,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "booking_withhold_recording",
@@ -8302,7 +8302,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "cancel_event",
@@ -8823,7 +8823,7 @@
     ],
     "risk": "destructive",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "cancel_event_registration",
@@ -8979,7 +8979,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "cancel_subscription",
@@ -9089,7 +9089,7 @@
     ],
     "risk": "destructive",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "check_approval",
@@ -9147,7 +9147,7 @@
     ],
     "risk": "read",
     "domain": "credentials",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "check_direct_app",
@@ -9223,7 +9223,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "check_free_conditions",
@@ -10318,7 +10318,7 @@
     ],
     "risk": "read",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "check_in_event_registration",
@@ -10453,7 +10453,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "check_out_event_registration",
@@ -10588,7 +10588,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "check_slug_availability",
@@ -10647,7 +10647,7 @@
     ],
     "risk": "read",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "claim_slug",
@@ -12003,7 +12003,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "complete_event",
@@ -12537,7 +12537,7 @@
     ],
     "risk": "destructive",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "configure_integration",
@@ -12860,7 +12860,7 @@
     ],
     "risk": "write",
     "domain": "integrations",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "configure_payment_credentials",
@@ -14600,7 +14600,7 @@
     ],
     "risk": "money",
     "domain": "payments",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "confirm_booking",
@@ -14767,7 +14767,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "connect_channel",
@@ -15963,7 +15963,7 @@
     ],
     "risk": "write",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_broadcast",
@@ -17284,7 +17284,7 @@
     ],
     "risk": "write",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_catalog_group",
@@ -17438,7 +17438,7 @@
     ],
     "risk": "write",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_chain_step",
@@ -17729,7 +17729,7 @@
     ],
     "risk": "write",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_event",
@@ -18350,7 +18350,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_event_registration",
@@ -18626,7 +18626,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_export",
@@ -18715,7 +18715,7 @@
     ],
     "risk": "write",
     "domain": "export",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_forum_topic",
@@ -18800,7 +18800,7 @@
     ],
     "risk": "write",
     "domain": "topics",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_knowledge",
@@ -18998,7 +18998,7 @@
     ],
     "risk": "write",
     "domain": "kb",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_location",
@@ -19513,7 +19513,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_marketing_campaign",
@@ -20445,7 +20445,7 @@
     ],
     "risk": "write",
     "domain": "marketing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_marketing_link",
@@ -20771,7 +20771,7 @@
     ],
     "risk": "write",
     "domain": "marketing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_menu_button",
@@ -20921,7 +20921,7 @@
     ],
     "risk": "write",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_menu_group",
@@ -21047,7 +21047,7 @@
     ],
     "risk": "write",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_message_chain",
@@ -21145,7 +21145,7 @@
     ],
     "risk": "write",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_order",
@@ -21536,7 +21536,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_order_status",
@@ -21900,7 +21900,7 @@
     ],
     "risk": "write",
     "domain": "statuses",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_quest_product",
@@ -23446,7 +23446,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_quick_reply",
@@ -23534,7 +23534,7 @@
     ],
     "risk": "write",
     "domain": "quick-replies",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_quick_site",
@@ -24703,7 +24703,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_saved_segment",
@@ -25429,7 +25429,7 @@
     ],
     "risk": "write",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "create_session",
@@ -25555,12 +25555,12 @@
     ],
     "risk": "write",
     "domain": "sessions",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "debug_chain_run",
     "title": "Debug Chain Run",
-    "description": "Debug one customer's message-chain runs, newest first (up to 10). Each run shows its chain, status, entry step, the current step with the moment it was entered, the step timer (`timeout_minutes`, `timeout_next_step_id`, the offer step edges `goal_next_step_id` and `unpaid_next_step_id`, `conditional`), `timer.due_at` — when the timeout is owed — `timer.fires_at` — the minute tick (its `:00` boundary) that moves the run on — and `timer.reason`: `timer_armed` (fires at a later tick), `fires_on_next_tick` (fires at the very next tick), `timer_overdue` (already due; the next tick moves it), `waiting_offer_delivery` (a conditional timer starts when the offer card reaches the private chat), `timer_skipped_by_purchase`, `step_has_no_timeout`, `timeout_target_missing` (target step absent, deleted or switched off), `run_not_active`. It also lists the last transitions with their actor. A customer with no run in the asked chain gets `no_run`: `no_run`, or `step_not_entry_point` — a step that is not an entry point shows its card without a run, so no timer exists; start the funnel at an entry step or move the customer with move_user_in_chain. `user_id` is the customer's id; `chain_id` / `step_id` narrow the read. 0-cost read.",
+    "description": "Debug one customer's message-chain runs, newest first (up to 10). Each run shows its chain, status, entry step, the current step with the moment it was entered, the step timer (`timeout_minutes`, `timeout_next_step_id`, the offer step edges `goal_next_step_id` and `unpaid_next_step_id`, `conditional`), `timer.due_at` — when the timeout is owed — `timer.fires_at` — the minute tick (its `:00` boundary) that moves the run on — and `timer.reason`: `timer_armed` (fires at a later tick), `fires_on_next_tick` (fires at the very next tick), `timer_overdue` (already due; the next tick moves it), `waiting_offer_delivery` (every timer starts when the step's card reaches the private chat; a plain timer shows in `timer.due_at` when it takes over if delivery is not confirmed within 24 h after the planned send, a conditional or instant one waits with `due_at` null), `timer_skipped_by_purchase`, `step_has_no_timeout`, `timeout_target_missing` (target step absent, deleted or switched off), `run_not_active`. It also lists the last transitions with their actor. A customer with no run in the asked chain gets `no_run`: `no_run`, or `step_not_entry_point` — a step that is not an entry point shows its card without a run, so no timer exists; start the funnel at an entry step or move the customer with move_user_in_chain. `user_id` is the customer's id; `chain_id` / `step_id` narrow the read. 0-cost read.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -25834,7 +25834,7 @@
     ],
     "risk": "read",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_broadcast",
@@ -25887,7 +25887,7 @@
     ],
     "risk": "destructive",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_catalog_group",
@@ -25935,7 +25935,7 @@
     ],
     "risk": "destructive",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_catalog_item",
@@ -25989,7 +25989,7 @@
     ],
     "risk": "destructive",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_chain_step",
@@ -26050,7 +26050,7 @@
     ],
     "risk": "destructive",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_comment",
@@ -26104,7 +26104,7 @@
     ],
     "risk": "destructive",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_event",
@@ -26157,7 +26157,7 @@
     ],
     "risk": "destructive",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_forum_topic_message",
@@ -26228,7 +26228,7 @@
     ],
     "risk": "destructive",
     "domain": "topics",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_integration",
@@ -26287,7 +26287,7 @@
     ],
     "risk": "destructive",
     "domain": "integrations",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_knowledge",
@@ -26357,7 +26357,7 @@
     ],
     "risk": "destructive",
     "domain": "kb",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_location",
@@ -26411,7 +26411,7 @@
     ],
     "risk": "destructive",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_marketing_campaign",
@@ -26464,7 +26464,7 @@
     ],
     "risk": "destructive",
     "domain": "marketing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_marketing_link",
@@ -26517,7 +26517,7 @@
     ],
     "risk": "destructive",
     "domain": "marketing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_menu_button",
@@ -26565,7 +26565,7 @@
     ],
     "risk": "destructive",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_menu_group",
@@ -26613,7 +26613,7 @@
     ],
     "risk": "destructive",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_message_chain",
@@ -26666,7 +26666,7 @@
     ],
     "risk": "destructive",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_order_status",
@@ -26719,7 +26719,7 @@
     ],
     "risk": "destructive",
     "domain": "statuses",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_quick_reply",
@@ -26772,7 +26772,7 @@
     ],
     "risk": "destructive",
     "domain": "quick-replies",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "delete_saved_segment",
@@ -26833,7 +26833,7 @@
     ],
     "risk": "write",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "describe_segment_axes",
@@ -27005,7 +27005,7 @@
     ],
     "risk": "read",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "describe_tool",
@@ -27204,7 +27204,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "disable_payment_provider",
@@ -27279,7 +27279,7 @@
     ],
     "risk": "money",
     "domain": "payments",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "disconnect_bot",
@@ -28373,7 +28373,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "disconnect_channel",
@@ -29490,7 +29490,7 @@
     ],
     "risk": "write",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "domain_add_request",
@@ -29690,7 +29690,7 @@
     ],
     "risk": "write",
     "domain": "domain",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "domain_execute_unlink",
@@ -29819,7 +29819,7 @@
     ],
     "risk": "destructive",
     "domain": "domain",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "domain_prepare_unlink",
@@ -29899,7 +29899,7 @@
     ],
     "risk": "write",
     "domain": "domain",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "domain_status",
@@ -30027,7 +30027,7 @@
     ],
     "risk": "read",
     "domain": "domain",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "domain_verify",
@@ -30204,7 +30204,7 @@
     ],
     "risk": "write",
     "domain": "domain",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "edit_forum_topic_message",
@@ -30359,7 +30359,7 @@
     ],
     "risk": "write",
     "domain": "topics",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "enable_payment_provider",
@@ -30438,7 +30438,7 @@
     ],
     "risk": "money",
     "domain": "payments",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "exchange_session_approval_code",
@@ -30515,7 +30515,7 @@
     ],
     "risk": "write",
     "domain": "sessions",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_admin_read",
@@ -30554,7 +30554,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_admin_write",
@@ -30593,7 +30593,7 @@
     ],
     "risk": "write",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_broadcast_launch",
@@ -30653,7 +30653,7 @@
     ],
     "risk": "money",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_chain_batch_entry",
@@ -30720,7 +30720,7 @@
     ],
     "risk": "write",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_delivery_quote",
@@ -30845,7 +30845,7 @@
     ],
     "risk": "money",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_manual_sale",
@@ -30904,7 +30904,7 @@
     ],
     "risk": "money",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_message_changes",
@@ -31084,7 +31084,7 @@
     ],
     "risk": "destructive",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_order_composition_change",
@@ -31156,7 +31156,7 @@
     ],
     "risk": "money",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_order_status_change",
@@ -31217,7 +31217,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_preselection_card",
@@ -31300,7 +31300,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_refund",
@@ -31379,7 +31379,7 @@
     ],
     "risk": "money",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_reply_batch",
@@ -31556,7 +31556,7 @@
     ],
     "risk": "write",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "execute_send_invoice",
@@ -31623,7 +31623,7 @@
     ],
     "risk": "money",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "export_form_submissions_normalized",
@@ -31702,7 +31702,7 @@
     ],
     "risk": "write",
     "domain": "pull",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "extend_personal_offer",
@@ -31840,7 +31840,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_active_bot",
@@ -31881,7 +31881,7 @@
     ],
     "risk": "read",
     "domain": "identity",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_agent_config",
@@ -32207,7 +32207,7 @@
     ],
     "risk": "read",
     "domain": "agents",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_billing_state",
@@ -33520,7 +33520,7 @@
     ],
     "risk": "read",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_block",
@@ -33681,7 +33681,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_bot_profile",
@@ -33799,7 +33799,7 @@
     ],
     "risk": "read",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_broadcast_status",
@@ -33932,7 +33932,7 @@
     ],
     "risk": "read",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_catalog",
@@ -34457,7 +34457,7 @@
     ],
     "risk": "read",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_catalog_group",
@@ -34532,7 +34532,7 @@
     ],
     "risk": "read",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_catalog_item",
@@ -35910,7 +35910,7 @@
     ],
     "risk": "read",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_catalog_topic_link",
@@ -35948,7 +35948,7 @@
     ],
     "risk": "read",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_chain_step",
@@ -36416,7 +36416,7 @@
     ],
     "risk": "read",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_client_config",
@@ -36785,7 +36785,7 @@
     ],
     "risk": "read",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_content_draft",
@@ -37406,7 +37406,7 @@
     ],
     "risk": "read",
     "domain": "content",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_conversation",
@@ -37486,7 +37486,7 @@
     ],
     "risk": "read",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_customer",
@@ -38182,7 +38182,7 @@
     ],
     "risk": "read",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_data_dictionary",
@@ -38275,7 +38275,7 @@
     ],
     "risk": "read",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_doc",
@@ -38384,7 +38384,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_entitlements",
@@ -38500,7 +38500,7 @@
     ],
     "risk": "read",
     "domain": "entitlements",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_event",
@@ -39274,7 +39274,7 @@
     ],
     "risk": "read",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_event_registration",
@@ -39396,7 +39396,7 @@
     ],
     "risk": "read",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_form_submission",
@@ -39601,7 +39601,7 @@
     ],
     "risk": "read",
     "domain": "pull",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_hall_layout",
@@ -39870,7 +39870,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_knowledge",
@@ -40033,7 +40033,7 @@
     ],
     "risk": "read",
     "domain": "kb",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_legal_profile",
@@ -40231,7 +40231,7 @@
     ],
     "risk": "read",
     "domain": "legal",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_link_report",
@@ -40399,7 +40399,7 @@
     ],
     "risk": "read",
     "domain": "marketing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_location",
@@ -40654,7 +40654,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_menu_button",
@@ -40753,7 +40753,7 @@
     ],
     "risk": "read",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_menu_group",
@@ -40844,7 +40844,7 @@
     ],
     "risk": "read",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_message_stats",
@@ -40899,7 +40899,7 @@
     ],
     "risk": "read",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_mini_app_links",
@@ -41080,7 +41080,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_onboarding_state",
@@ -43719,7 +43719,7 @@
     ],
     "risk": "read",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_operator_report",
@@ -43991,7 +43991,7 @@
     ],
     "risk": "read",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_order",
@@ -44291,7 +44291,7 @@
     ],
     "risk": "read",
     "domain": "pull",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_payment_config",
@@ -44367,6 +44367,21 @@
                   "null"
                 ]
               },
+              "test_mode": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "public_settings": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
               "webhook_url": {
                 "type": "string"
               },
@@ -44401,7 +44416,7 @@
     ],
     "risk": "read",
     "domain": "payments",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_personal_offer",
@@ -44526,7 +44541,7 @@
     ],
     "risk": "read",
     "domain": "pull",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_plan_checkout_link",
@@ -44557,7 +44572,7 @@
     ],
     "risk": "read",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_playbook",
@@ -44887,7 +44902,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_private_access_channel",
@@ -45017,7 +45032,7 @@
     ],
     "risk": "read",
     "domain": "private-channel",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_public_channels",
@@ -45163,7 +45178,7 @@
     ],
     "risk": "read",
     "domain": "public-channel",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_saved_segment",
@@ -45529,7 +45544,7 @@
     ],
     "risk": "read",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_session_status",
@@ -45614,7 +45629,7 @@
     ],
     "risk": "read",
     "domain": "sessions",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_share_links",
@@ -46041,7 +46056,7 @@
     ],
     "risk": "read",
     "domain": "content",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_skill",
@@ -46104,7 +46119,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_storefront",
@@ -46241,7 +46256,7 @@
     ],
     "risk": "read",
     "domain": "storefront",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_subscription_status",
@@ -46327,7 +46342,7 @@
     ],
     "risk": "read",
     "domain": "entitlements",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_token_billing",
@@ -46411,7 +46426,7 @@
     ],
     "risk": "read",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_token_topup_link",
@@ -46442,7 +46457,7 @@
     ],
     "risk": "read",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "get_user_timeline",
@@ -46699,7 +46714,7 @@
     ],
     "risk": "read",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "hold_event_seats",
@@ -46768,7 +46783,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "init_managed_bot",
@@ -47870,7 +47885,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "invite_team_member",
@@ -48077,7 +48092,7 @@
     ],
     "risk": "write",
     "domain": "team",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "issue_api_key",
@@ -48205,12 +48220,12 @@
     ],
     "risk": "write",
     "domain": "credentials",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "issue_provider_credential_link",
     "title": "Issue Provider Credential Link",
-    "description": "Issue a one-time link (valid 10 minutes) to the CRM page where the business owner enters the secrets of a payment provider (provider). Returns url, expires_at, status, webhook_setup (what the owner sets in the provider cabinet first, with our webhook address) and say_to_user to relay; never send the secrets through this API. A new link for the same provider revokes the previous one.",
+    "description": "Issue a one-time link (valid 10 minutes) to the page where the business owner enters the secrets of a payment provider (provider). Returns url (opens in the installed Telegram, no sign-in), browser_url (fallback for a device without Telegram, needs a sign-in; give the owner both), expires_at, status, webhook_setup (what the owner sets in the provider cabinet first, with our webhook address) and say_to_user to relay; never send the secrets through this API. A new link for the same provider revokes the previous one.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -48248,6 +48263,10 @@
       "type": "object",
       "properties": {
         "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "browser_url": {
           "type": "string",
           "format": "uri"
         },
@@ -48329,6 +48348,7 @@
       },
       "required": [
         "url",
+        "browser_url",
         "expires_at",
         "status",
         "webhook_setup",
@@ -48342,7 +48362,7 @@
     ],
     "risk": "write",
     "domain": "payments",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "issue_supergroup_bind_links",
@@ -49593,7 +49613,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "link_anonymous_order",
@@ -49748,7 +49768,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_accessible_bots",
@@ -49817,7 +49837,7 @@
     ],
     "risk": "read",
     "domain": "identity",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_blocks",
@@ -49896,7 +49916,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_broadcasts",
@@ -50602,7 +50622,7 @@
     ],
     "risk": "read",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_catalog_groups",
@@ -50679,7 +50699,7 @@
     ],
     "risk": "read",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_chain_runs",
@@ -50770,7 +50790,7 @@
     ],
     "risk": "read",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_chain_steps",
@@ -51254,7 +51274,7 @@
     ],
     "risk": "read",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_comments",
@@ -51406,7 +51426,7 @@
     ],
     "risk": "read",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_connections",
@@ -51482,7 +51502,7 @@
     ],
     "risk": "read",
     "domain": "credentials",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_crm_pipelines",
@@ -51575,7 +51595,7 @@
     ],
     "risk": "read",
     "domain": "integrations",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_customers",
@@ -51900,7 +51920,7 @@
     ],
     "risk": "read",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_delivery_method_versions",
@@ -52108,7 +52128,7 @@
     ],
     "risk": "read",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_delivery_quote_requests",
@@ -52249,7 +52269,7 @@
     ],
     "risk": "read",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_dialogs",
@@ -52562,7 +52582,7 @@
     ],
     "risk": "read",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_event_registrations",
@@ -52717,7 +52737,7 @@
     ],
     "risk": "read",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_events",
@@ -53381,7 +53401,7 @@
     ],
     "risk": "read",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_forum_topics",
@@ -53443,7 +53463,7 @@
     ],
     "risk": "read",
     "domain": "topics",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_integrations",
@@ -53599,7 +53619,7 @@
     ],
     "risk": "read",
     "domain": "integrations",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_knowledge",
@@ -53755,7 +53775,7 @@
     ],
     "risk": "read",
     "domain": "kb",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_locations",
@@ -54042,7 +54062,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_marketing_campaigns",
@@ -54657,7 +54677,7 @@
     ],
     "risk": "read",
     "domain": "marketing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_marketing_links",
@@ -54938,7 +54958,7 @@
     ],
     "risk": "read",
     "domain": "marketing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_menu_buttons",
@@ -55056,7 +55076,7 @@
     ],
     "risk": "read",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_menu_groups",
@@ -55166,7 +55186,7 @@
     ],
     "risk": "read",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_message_chains",
@@ -55260,7 +55280,7 @@
     ],
     "risk": "read",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_order_statuses",
@@ -55464,7 +55484,7 @@
     ],
     "risk": "read",
     "domain": "statuses",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_orders",
@@ -55635,7 +55655,7 @@
     ],
     "risk": "read",
     "domain": "pull",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_payment_rows",
@@ -55820,7 +55840,7 @@
     ],
     "risk": "read",
     "domain": "payments",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_personal_offers",
@@ -55993,7 +56013,7 @@
     ],
     "risk": "read",
     "domain": "pull",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_playbooks",
@@ -56072,7 +56092,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_promo_code_versions",
@@ -56276,7 +56296,7 @@
     ],
     "risk": "read",
     "domain": "pricing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_quick_replies",
@@ -56343,7 +56363,7 @@
     ],
     "risk": "read",
     "domain": "quick-replies",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_saved_segments",
@@ -56741,7 +56761,7 @@
     ],
     "risk": "read",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_segment_targets",
@@ -56836,7 +56856,7 @@
     ],
     "risk": "read",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_team_members",
@@ -56976,7 +56996,7 @@
     ],
     "risk": "read",
     "domain": "team",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "list_variant_combinations",
@@ -57122,7 +57142,7 @@
     ],
     "risk": "read",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "load_domain",
@@ -57337,7 +57357,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "manage_delivery_methods",
@@ -57954,7 +57974,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "manage_pricing_rules",
@@ -61196,7 +61216,7 @@
     ],
     "risk": "money",
     "domain": "pricing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "manage_promo_codes",
@@ -61980,7 +62000,7 @@
     ],
     "risk": "money",
     "domain": "pricing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "manage_variant_combinations",
@@ -62181,12 +62201,12 @@
     ],
     "risk": "write",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "mark_paid",
     "title": "Mark Paid",
-    "description": "Record an explicit manual settlement. switch_to_manual must be true; idempotency_key is required.",
+    "description": "Record an explicit manual settlement. switch_to_manual must be true; idempotency_key is required. Works for an online-payment order too, including one whose provider notification never arrived: its payment links are withdrawn and the order moves to manual payment in the same call. settlement_note, when given, is also saved as an order note.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -62276,7 +62296,7 @@
     ],
     "risk": "money",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "media_finalize",
@@ -62497,7 +62517,7 @@
     ],
     "risk": "write",
     "domain": "content",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "media_get_download_link",
@@ -62545,7 +62565,7 @@
     ],
     "risk": "read",
     "domain": "content",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "media_get_status",
@@ -63121,7 +63141,7 @@
     ],
     "risk": "read",
     "domain": "content",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "media_import_files",
@@ -63445,7 +63465,7 @@
     ],
     "risk": "write",
     "domain": "content",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "media_request_upload",
@@ -63587,7 +63607,7 @@
     ],
     "risk": "write",
     "domain": "content",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "meeting_provider_connect",
@@ -63651,7 +63671,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "meeting_provider_status",
@@ -63735,7 +63755,7 @@
     ],
     "risk": "read",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "move_user_in_chain",
@@ -63819,7 +63839,7 @@
     ],
     "risk": "write",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_check_payment_provider",
@@ -65157,7 +65177,7 @@
     ],
     "risk": "write",
     "domain": "payments",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_check_test_product",
@@ -66284,7 +66304,7 @@
     ],
     "risk": "read",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_check_test_purchase",
@@ -67405,7 +67425,7 @@
     ],
     "risk": "read",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_complete",
@@ -68520,7 +68540,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_confirm_payment_webhook",
@@ -69864,7 +69884,7 @@
     ],
     "risk": "money",
     "domain": "payments",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_connect_channel",
@@ -71060,7 +71080,7 @@
     ],
     "risk": "write",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_connect_payment_provider",
@@ -72845,7 +72865,7 @@
     ],
     "risk": "money",
     "domain": "payments",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_defer_first_payment",
@@ -73957,7 +73977,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_execute_first_payment",
@@ -75081,7 +75101,7 @@
     ],
     "risk": "money",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_prepare_first_payment",
@@ -76290,7 +76310,7 @@
     ],
     "risk": "money",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "onboarding_save_ai_preferences",
@@ -77442,7 +77462,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "partner_get_balance",
@@ -77482,7 +77502,7 @@
     ],
     "risk": "read",
     "domain": "partner",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "partner_get_invite_links",
@@ -77553,7 +77573,7 @@
     ],
     "risk": "read",
     "domain": "partner",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "partner_request_payout",
@@ -77598,7 +77618,7 @@
     ],
     "risk": "money",
     "domain": "partner",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "post_channel_step",
@@ -77700,7 +77720,7 @@
     ],
     "risk": "write",
     "domain": "public-channel",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_admin_action",
@@ -77842,7 +77862,7 @@
     ],
     "risk": "write",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_broadcast_launch",
@@ -77994,7 +78014,7 @@
     ],
     "risk": "write",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_chain_batch_entry",
@@ -78120,7 +78140,7 @@
     ],
     "risk": "write",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_delivery_quote",
@@ -78275,7 +78295,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_manual_sale",
@@ -78921,7 +78941,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_message_changes",
@@ -79702,7 +79722,7 @@
     ],
     "risk": "write",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_order_composition_change",
@@ -80313,7 +80333,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_order_status_change",
@@ -80398,7 +80418,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_preselection_card",
@@ -80743,7 +80763,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_refund",
@@ -80881,7 +80901,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_reply_batch",
@@ -81544,7 +81564,7 @@
     ],
     "risk": "write",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "prepare_send_invoice",
@@ -81629,7 +81649,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "preview_segment_reach",
@@ -81785,7 +81805,289 @@
     ],
     "risk": "read",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
+  },
+  {
+    "name": "probe_payment_provider",
+    "title": "Probe Payment Provider",
+    "description": "Check ONE saved payment provider against the provider itself, at any time (also after onboarding): are the saved keys accepted, and can a checkout be created. Use it when a buyer's payment page shows a signature or authorization error. `readiness.authentication: failed` means the provider refused the saved key: the owner copies the secret from the provider cabinet and saves it again with configure_payment_credentials, then you check again. `unknown` means the provider could not be reached or answered ambiguously, so retry later; for Prodamus in demo mode the live key is not checked at all, switch the demo mode off first. No charge is made and nothing is sent to a buyer.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "robokassa",
+            "yookassa",
+            "stars",
+            "cryptobot",
+            "stripe",
+            "paypal",
+            "paddle",
+            "tinkoff",
+            "prodamus",
+            "tochka",
+            "getcourse"
+          ],
+          "description": "Value for provider."
+        },
+        "bot": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Optional slug of the bot you expect to act on (get_active_bot). If the active bot differs, the call is refused with ACTIVE_BOT_CHANGED and nothing runs."
+        }
+      },
+      "required": [
+        "provider"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "readiness": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "robokassa",
+                "yookassa",
+                "stars",
+                "cryptobot",
+                "stripe",
+                "paypal",
+                "paddle",
+                "tinkoff",
+                "prodamus",
+                "tochka",
+                "getcourse"
+              ]
+            },
+            "configuration_fingerprint": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "checked_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "ready": {
+              "type": "boolean"
+            },
+            "authentication": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "failed",
+                "unknown"
+              ]
+            },
+            "production_environment": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "failed",
+                "unknown"
+              ]
+            },
+            "checkout_creation": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "failed",
+                "unknown"
+              ]
+            },
+            "webhook_configuration": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "failed",
+                "unknown"
+              ]
+            },
+            "webhook_configuration_assurance": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "provider_api",
+                    "signed_delivery",
+                    "owner_attested"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "configuration_confirmation_token": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "webhook_delivery": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "failed",
+                "unknown"
+              ]
+            },
+            "live_payment": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "failed",
+                "unknown"
+              ]
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "next_action": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "provider",
+            "configuration_fingerprint",
+            "checked_at",
+            "ready",
+            "authentication",
+            "production_environment",
+            "checkout_creation",
+            "webhook_configuration",
+            "webhook_delivery",
+            "live_payment",
+            "limitations",
+            "next_action"
+          ],
+          "additionalProperties": false
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "robokassa",
+            "yookassa",
+            "stars",
+            "cryptobot",
+            "stripe",
+            "paypal",
+            "paddle",
+            "tinkoff",
+            "prodamus",
+            "tochka",
+            "getcourse"
+          ]
+        },
+        "alive": {
+          "type": "boolean"
+        },
+        "test_mode": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "webhook_setup": {
+          "type": "object",
+          "properties": {
+            "delivery": {
+              "type": "string",
+              "enum": [
+                "cabinet",
+                "per_payment",
+                "platform_registered",
+                "none"
+              ]
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "POST"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "optional_steps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "delivery",
+            "url",
+            "method",
+            "events",
+            "steps",
+            "optional_steps"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "provider",
+        "alive",
+        "test_mode",
+        "webhook_setup"
+      ],
+      "additionalProperties": false
+    },
+    "scope": "payments:config",
+    "required_scopes": [
+      "payments:config"
+    ],
+    "risk": "write",
+    "domain": "payments",
+    "platform_version": "1.0.207"
   },
   {
     "name": "publish_entity",
@@ -84391,7 +84693,7 @@
     ],
     "risk": "write",
     "domain": "content",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "pull_form_submissions",
@@ -84671,7 +84973,7 @@
     ],
     "risk": "read",
     "domain": "pull",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "put_hall_layout",
@@ -85092,7 +85394,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "query_form_submission_segment",
@@ -85218,7 +85520,7 @@
     ],
     "risk": "read",
     "domain": "pull",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "quote_order",
@@ -85510,7 +85812,7 @@
     ],
     "risk": "read",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "read_forum_topic_messages",
@@ -85610,7 +85912,7 @@
     ],
     "risk": "read",
     "domain": "topics",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "refresh_payment_urls",
@@ -85753,7 +86055,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "register_existing_bot",
@@ -86858,7 +87160,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "register_mini_app_origin",
@@ -86981,7 +87283,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "reject_event_registration",
@@ -87063,7 +87365,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "release_chat",
@@ -87116,7 +87418,7 @@
     ],
     "risk": "write",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "release_event_seats",
@@ -87185,7 +87487,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "remove_catalog_item_from_group",
@@ -87251,7 +87553,7 @@
     ],
     "risk": "write",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "remove_private_access_channel",
@@ -87312,7 +87614,7 @@
     ],
     "risk": "destructive",
     "domain": "private-channel",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "remove_public_channel",
@@ -87375,7 +87677,7 @@
     ],
     "risk": "destructive",
     "domain": "public-channel",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "request_access_link",
@@ -87510,7 +87812,7 @@
     ],
     "risk": "write",
     "domain": "credentials",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "request_manual_supergroups",
@@ -88645,7 +88947,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "resource_set_meeting_provider",
@@ -88713,7 +89015,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "restore_delivery_method_version",
@@ -88991,7 +89293,7 @@
     ],
     "risk": "money",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "restore_promo_code_version",
@@ -89369,7 +89671,7 @@
     ],
     "risk": "money",
     "domain": "pricing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "resume_bot_connection",
@@ -90464,7 +90766,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "resume_infrastructure",
@@ -93183,7 +93485,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "retry_onboarding_site",
@@ -95810,7 +96112,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "revoke_connection",
@@ -95859,7 +96161,7 @@
     ],
     "risk": "write",
     "domain": "credentials",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "revoke_personal_offer",
@@ -95990,7 +96292,7 @@
     ],
     "risk": "write",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "revoke_team_member",
@@ -96043,7 +96345,7 @@
     ],
     "risk": "destructive",
     "domain": "team",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "sale_preset_apply",
@@ -96437,7 +96739,7 @@
     ],
     "risk": "write",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "sale_readiness_check",
@@ -96618,7 +96920,7 @@
     ],
     "risk": "read",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "sample_segment_audience",
@@ -96691,7 +96993,7 @@
     ],
     "risk": "read",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "scope_change",
@@ -96826,7 +97128,7 @@
     ],
     "risk": "write",
     "domain": "credentials",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "search_admin_tools",
@@ -97016,7 +97318,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "search_catalog",
@@ -97373,7 +97675,7 @@
     ],
     "risk": "read",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "search_docs",
@@ -97479,7 +97781,7 @@
     ],
     "risk": "read",
     "domain": "platform",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "secret_delete",
@@ -97543,7 +97845,7 @@
     ],
     "risk": "destructive",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "secret_list",
@@ -97597,7 +97899,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "secret_put",
@@ -97673,7 +97975,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "secret_rotate",
@@ -97749,7 +98051,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "send_tariff_checkout_card",
@@ -98888,7 +99190,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "send_to_forum_topic",
@@ -99076,7 +99378,7 @@
     ],
     "risk": "write",
     "domain": "topics",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_buyer_recommendations",
@@ -99200,7 +99502,7 @@
     ],
     "risk": "write",
     "domain": "pricing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_channel_welcome",
@@ -99316,7 +99618,7 @@
     ],
     "risk": "write",
     "domain": "public-channel",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_event_capacity",
@@ -99413,7 +99715,7 @@
     ],
     "risk": "destructive",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_event_phase",
@@ -99943,7 +100245,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_form_submission_handled",
@@ -100000,7 +100302,7 @@
     ],
     "risk": "write",
     "domain": "push",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_order_payment_type",
@@ -100074,7 +100376,7 @@
     ],
     "risk": "money",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_private_access_channel",
@@ -100273,7 +100575,7 @@
     ],
     "risk": "write",
     "domain": "private-channel",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_public_channel",
@@ -100489,7 +100791,7 @@
     ],
     "risk": "write",
     "domain": "public-channel",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_related_items",
@@ -101737,7 +102039,7 @@
     ],
     "risk": "write",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_stock",
@@ -101849,7 +102151,7 @@
     ],
     "risk": "destructive",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "set_tax_profile",
@@ -103063,7 +103365,7 @@
     ],
     "risk": "write",
     "domain": "onboarding",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_checkout_key",
@@ -103123,7 +103425,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_delete_page",
@@ -103193,7 +103495,7 @@
     ],
     "risk": "destructive",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_egress_origin_list",
@@ -103236,7 +103538,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_egress_origin_set",
@@ -103300,7 +103602,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_execute_delete",
@@ -103360,7 +103662,7 @@
     ],
     "risk": "destructive",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_fetch_file",
@@ -103427,7 +103729,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_form_declare",
@@ -104486,7 +104788,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_gate_list",
@@ -105135,7 +105437,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_gate_remove",
@@ -105195,7 +105497,7 @@
     ],
     "risk": "destructive",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_gate_set",
@@ -106409,7 +106711,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_gate_tree",
@@ -108349,7 +108651,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_get_analytics",
@@ -108494,7 +108796,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_get_manifest",
@@ -108566,7 +108868,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_list_pages",
@@ -109280,7 +109582,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_page_nudge_get",
@@ -109370,7 +109672,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_page_nudge_set",
@@ -109527,7 +109829,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_page_nudge_stats",
@@ -109713,7 +110015,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_page_preview",
@@ -109759,7 +110061,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_pages_set_visibility",
@@ -109848,7 +110150,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_password_list",
@@ -109935,7 +110237,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_password_remove",
@@ -109989,7 +110291,7 @@
     ],
     "risk": "destructive",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_password_reveal",
@@ -110043,7 +110345,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_password_set",
@@ -110182,7 +110484,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_prepare_delete",
@@ -110261,7 +110563,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_publish",
@@ -110479,7 +110781,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_request_upload",
@@ -110702,7 +111004,7 @@
     ],
     "risk": "write",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "site_widgets_list",
@@ -110767,7 +111069,7 @@
     ],
     "risk": "read",
     "domain": "site",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "submit_form_submission",
@@ -110835,7 +111137,7 @@
     ],
     "risk": "write",
     "domain": "push",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "support_ticket_create",
@@ -111087,7 +111389,7 @@
     ],
     "risk": "write",
     "domain": "support",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "support_ticket_list",
@@ -111226,7 +111528,7 @@
     ],
     "risk": "read",
     "domain": "support",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "switch_active_bot",
@@ -111292,7 +111594,7 @@
     ],
     "risk": "write",
     "domain": "identity",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "take_chat",
@@ -111345,7 +111647,7 @@
     ],
     "risk": "write",
     "domain": "dialogs",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "test_funnel_pipeline",
@@ -111534,7 +111836,7 @@
     ],
     "risk": "read",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "unmark_paid",
@@ -111623,7 +111925,7 @@
     ],
     "risk": "money",
     "domain": "orders",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_agent_config",
@@ -112474,7 +112776,7 @@
     ],
     "risk": "write",
     "domain": "agents",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_bot_profile",
@@ -112696,7 +112998,7 @@
     ],
     "risk": "write",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_broadcast",
@@ -114000,7 +114302,7 @@
     ],
     "risk": "write",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_catalog_group",
@@ -114161,7 +114463,7 @@
     ],
     "risk": "write",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_catalog_item",
@@ -116749,7 +117051,7 @@
     ],
     "risk": "write",
     "domain": "catalog",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_chain_step",
@@ -117613,7 +117915,7 @@
     ],
     "risk": "write",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_client_config",
@@ -118377,7 +118679,7 @@
     ],
     "risk": "write",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_event",
@@ -119379,7 +119681,7 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_knowledge",
@@ -119598,7 +119900,7 @@
     ],
     "risk": "write",
     "domain": "kb",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_legal_profile",
@@ -120074,7 +120376,7 @@
     ],
     "risk": "write",
     "domain": "legal",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_location",
@@ -120595,7 +120897,7 @@
     ],
     "risk": "write",
     "domain": "booking",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_marketing_campaign",
@@ -121499,7 +121801,7 @@
     ],
     "risk": "write",
     "domain": "marketing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_marketing_link",
@@ -121808,7 +122110,7 @@
     ],
     "risk": "write",
     "domain": "marketing",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_menu_button",
@@ -122012,7 +122314,7 @@
     ],
     "risk": "write",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_menu_group",
@@ -122165,7 +122467,7 @@
     ],
     "risk": "write",
     "domain": "client-config",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_message_chain",
@@ -122269,7 +122571,7 @@
     ],
     "risk": "write",
     "domain": "chains",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_order_status",
@@ -122665,7 +122967,7 @@
     ],
     "risk": "write",
     "domain": "statuses",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_quick_reply",
@@ -122758,7 +123060,7 @@
     ],
     "risk": "write",
     "domain": "quick-replies",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_saved_segment",
@@ -123496,7 +123798,7 @@
     ],
     "risk": "write",
     "domain": "broadcasts",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_storefront",
@@ -123771,7 +124073,7 @@
     ],
     "risk": "write",
     "domain": "storefront",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "update_team_member",
@@ -123983,7 +124285,7 @@
     ],
     "risk": "write",
     "domain": "team",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   },
   {
     "name": "walk_in_event_registration",
@@ -124125,6 +124427,6 @@
     ],
     "risk": "write",
     "domain": "events",
-    "platform_version": "1.0.204"
+    "platform_version": "1.0.207"
   }
 ]
