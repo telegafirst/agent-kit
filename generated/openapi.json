@@ -83,6 +83,8 @@
           "BOT_RESERVED",
           "BOT_SETTINGS_INCOMPLETE",
           "GROUPS_ALREADY_BOUND",
+          "SG_REBIND_SETUP_RUNNING",
+          "SG_REBIND_AFTER_SETUP",
           "ACTIVE_SUBSCRIPTION_EXISTS",
           "CONFLICT",
           "SITE_BUNDLE_STALE",
@@ -14182,6 +14184,50 @@
                     "type"
                   ],
                   "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256,
+                      "description": "The full question as the visitor sees it; for hidden metadata, its readable name. Required for operators, reporting and analytics."
+                    },
+                    "hidden": {
+                      "type": "boolean",
+                      "description": "Metadata submitted with the form, hidden from visitors and from the question list."
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "placeholder": {
+                      "type": "string",
+                      "maxLength": 256
+                    },
+                    "hint": {
+                      "type": "string",
+                      "maxLength": 256,
+                      "description": "A line under the field; the placeholder stays inside the empty input."
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "ticket"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "label",
+                    "type"
+                  ],
+                  "additionalProperties": false
                 }
               ]
             },
@@ -14208,7 +14254,26 @@
               "null"
             ],
             "minimum": 1,
-            "maximum": 2147483647
+            "maximum": 2147483647,
+            "description": "A checkout form: the product or the booking service the buyer pays for. A content form: the order-mode product."
+          },
+          "event_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 2147483647,
+            "description": "A checkout form: the event the buyer buys a ticket of. Needs one `ticket` field in submission_schema."
+          },
+          "resource_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 2147483647,
+            "description": "A checkout form: the booking specialist or place; the buyer picks the time after the submit."
           },
           "order_mode": {
             "type": "string",
@@ -14659,6 +14724,22 @@
             "minimum": 1,
             "maximum": 2147483647
           },
+          "event_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "resource_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 2147483647
+          },
           "created": {
             "type": "boolean"
           },
@@ -14681,6 +14762,8 @@
           "manager_follow_up",
           "order_mode",
           "catalog_id",
+          "event_id",
+          "resource_id",
           "created",
           "updated_at"
         ],
@@ -20424,6 +20507,41 @@
                       "null"
                     ],
                     "format": "uri"
+                  },
+                  "domain": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
+                  },
+                  "bio": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
+                  },
+                  "shop": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
+                  },
+                  "bot": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
+                  },
+                  "mini_app": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
                   }
                 },
                 "required": [
@@ -20591,6 +20709,17 @@
                               },
                               "anonymous": {
                                 "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
+                              },
+                              "checked": {
+                                "type": "boolean"
                               }
                             },
                             "required": [
@@ -20615,6 +20744,17 @@
                               },
                               "anonymous": {
                                 "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
+                              },
+                              "checked": {
+                                "type": "boolean"
                               }
                             },
                             "required": [
@@ -20638,6 +20778,17 @@
                                 "type": "boolean"
                               },
                               "anonymous": {
+                                "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
+                              },
+                              "checked": {
                                 "type": "boolean"
                               }
                             },
@@ -20710,6 +20861,14 @@
                               },
                               "cap_reached": {
                                 "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
                               }
                             },
                             "required": [
@@ -20750,6 +20909,14 @@
                               },
                               "cap_reached": {
                                 "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
                               }
                             },
                             "required": [
@@ -20790,6 +20957,14 @@
                               },
                               "cap_reached": {
                                 "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
                               }
                             },
                             "required": [
@@ -21063,6 +21238,182 @@
                       "sa_queue",
                       null
                     ]
+                  },
+                  "groups": {
+                    "type": "object",
+                    "properties": {
+                      "SETTINGS": {
+                        "type": "object",
+                        "properties": {
+                          "state": {
+                            "type": "string",
+                            "enum": [
+                              "ok",
+                              "short",
+                              "unchecked"
+                            ]
+                          },
+                          "shortfall": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "holder": {
+                                  "type": "string",
+                                  "enum": [
+                                    "client_bot",
+                                    "technical_account"
+                                  ]
+                                },
+                                "missing_rights": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "change_info",
+                                      "delete_messages",
+                                      "restrict_members",
+                                      "invite_users",
+                                      "pin_messages",
+                                      "manage_topics",
+                                      "promote_members",
+                                      "anonymous"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "holder",
+                                "missing_rights"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 1,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": [
+                          "state"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "OPERATIONS": {
+                        "type": "object",
+                        "properties": {
+                          "state": {
+                            "type": "string",
+                            "enum": [
+                              "ok",
+                              "short",
+                              "unchecked"
+                            ]
+                          },
+                          "shortfall": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "holder": {
+                                  "type": "string",
+                                  "enum": [
+                                    "client_bot",
+                                    "technical_account"
+                                  ]
+                                },
+                                "missing_rights": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "change_info",
+                                      "delete_messages",
+                                      "restrict_members",
+                                      "invite_users",
+                                      "pin_messages",
+                                      "manage_topics",
+                                      "promote_members",
+                                      "anonymous"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "holder",
+                                "missing_rights"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 1,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": [
+                          "state"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "OPEN_LINES": {
+                        "type": "object",
+                        "properties": {
+                          "state": {
+                            "type": "string",
+                            "enum": [
+                              "ok",
+                              "short",
+                              "unchecked"
+                            ]
+                          },
+                          "shortfall": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "holder": {
+                                  "type": "string",
+                                  "enum": [
+                                    "client_bot",
+                                    "technical_account"
+                                  ]
+                                },
+                                "missing_rights": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "change_info",
+                                      "delete_messages",
+                                      "restrict_members",
+                                      "invite_users",
+                                      "pin_messages",
+                                      "manage_topics",
+                                      "promote_members",
+                                      "anonymous"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "holder",
+                                "missing_rights"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 1,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": [
+                          "state"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "SETTINGS",
+                      "OPERATIONS",
+                      "OPEN_LINES"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -22773,6 +23124,41 @@
                       "null"
                     ],
                     "format": "uri"
+                  },
+                  "domain": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
+                  },
+                  "bio": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
+                  },
+                  "shop": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
+                  },
+                  "bot": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
+                  },
+                  "mini_app": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
                   }
                 },
                 "required": [
@@ -22940,6 +23326,17 @@
                               },
                               "anonymous": {
                                 "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
+                              },
+                              "checked": {
+                                "type": "boolean"
                               }
                             },
                             "required": [
@@ -22964,6 +23361,17 @@
                               },
                               "anonymous": {
                                 "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
+                              },
+                              "checked": {
+                                "type": "boolean"
                               }
                             },
                             "required": [
@@ -22987,6 +23395,17 @@
                                 "type": "boolean"
                               },
                               "anonymous": {
+                                "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
+                              },
+                              "checked": {
                                 "type": "boolean"
                               }
                             },
@@ -23059,6 +23478,14 @@
                               },
                               "cap_reached": {
                                 "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
                               }
                             },
                             "required": [
@@ -23099,6 +23526,14 @@
                               },
                               "cap_reached": {
                                 "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
                               }
                             },
                             "required": [
@@ -23139,6 +23574,14 @@
                               },
                               "cap_reached": {
                                 "type": "boolean"
+                              },
+                              "missing_rights": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-z_]{1,32}$"
+                                },
+                                "maxItems": 16
                               }
                             },
                             "required": [
@@ -23412,6 +23855,182 @@
                       "sa_queue",
                       null
                     ]
+                  },
+                  "groups": {
+                    "type": "object",
+                    "properties": {
+                      "SETTINGS": {
+                        "type": "object",
+                        "properties": {
+                          "state": {
+                            "type": "string",
+                            "enum": [
+                              "ok",
+                              "short",
+                              "unchecked"
+                            ]
+                          },
+                          "shortfall": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "holder": {
+                                  "type": "string",
+                                  "enum": [
+                                    "client_bot",
+                                    "technical_account"
+                                  ]
+                                },
+                                "missing_rights": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "change_info",
+                                      "delete_messages",
+                                      "restrict_members",
+                                      "invite_users",
+                                      "pin_messages",
+                                      "manage_topics",
+                                      "promote_members",
+                                      "anonymous"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "holder",
+                                "missing_rights"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 1,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": [
+                          "state"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "OPERATIONS": {
+                        "type": "object",
+                        "properties": {
+                          "state": {
+                            "type": "string",
+                            "enum": [
+                              "ok",
+                              "short",
+                              "unchecked"
+                            ]
+                          },
+                          "shortfall": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "holder": {
+                                  "type": "string",
+                                  "enum": [
+                                    "client_bot",
+                                    "technical_account"
+                                  ]
+                                },
+                                "missing_rights": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "change_info",
+                                      "delete_messages",
+                                      "restrict_members",
+                                      "invite_users",
+                                      "pin_messages",
+                                      "manage_topics",
+                                      "promote_members",
+                                      "anonymous"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "holder",
+                                "missing_rights"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 1,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": [
+                          "state"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "OPEN_LINES": {
+                        "type": "object",
+                        "properties": {
+                          "state": {
+                            "type": "string",
+                            "enum": [
+                              "ok",
+                              "short",
+                              "unchecked"
+                            ]
+                          },
+                          "shortfall": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "holder": {
+                                  "type": "string",
+                                  "enum": [
+                                    "client_bot",
+                                    "technical_account"
+                                  ]
+                                },
+                                "missing_rights": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "change_info",
+                                      "delete_messages",
+                                      "restrict_members",
+                                      "invite_users",
+                                      "pin_messages",
+                                      "manage_topics",
+                                      "promote_members",
+                                      "anonymous"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "holder",
+                                "missing_rights"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 1,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": [
+                          "state"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "SETTINGS",
+                      "OPERATIONS",
+                      "OPEN_LINES"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -82642,7 +83261,7 @@
           "site"
         ],
         "summary": "Declare or redeclare a site form",
-        "description": "Owner-only site:write. Uses the canonical complete declaration, not a patch: omitted optionals resolve in the facade. The form `id` and every `step_id` are tenant ids; the public form address remains client_slug plus opaque code. Redeclaration preserves that address. Both ru and com are supported. enabled:false stops acceptance; there is no form DELETE. No secret approval gate. after_submit decides what the visitor sees after sending: auto shows the declared title/text (zone defaults when omitted) and the continue action, labelled by button_label (at most 32 characters; zone default when omitted), redirect sends the visitor to redirect_url, which must lead to the business's own site address, a connected custom domain or an allowed_origins origin. Each variants entry carries exactly one of when (funnel_mode deterministic, first match by sort wins) or hint (funnel_mode ai_agent). when is a non-empty array of at most 20 predicates that all must match, e.g. [{\"op\":\"eq\",\"field\":\"budget_band\",\"value\":\"high\"}]; op is eq or neq (any text, number or boolean value), gt, gte, lt or lte (number value), contains (text value), in (values list), exists or absent (no value); field is a dotted answer name of at most 5 segments; an OR is another variants entry. order_mode (none, auto, manual) is what a submission does to orders: auto creates an order for the catalog_id product at once, manual lets the operator create it from the request card; both need catalog_id and funnel_outcome content. order_mode and catalog_id are kept when omitted, because the CRM edits them too; a funnel_outcome checkout declaration must name catalog_id.",
+        "description": "Owner-only site:write. Uses the canonical complete declaration, not a patch: omitted optionals resolve in the facade. The form `id` and every `step_id` are tenant ids; the public form address remains client_slug plus opaque code. Redeclaration preserves that address. Both ru and com are supported. enabled:false stops acceptance; there is no form DELETE. No secret approval gate. after_submit decides what the visitor sees after sending: auto shows the declared title/text (zone defaults when omitted) and the continue action, labelled by button_label (at most 32 characters; zone default when omitted), redirect sends the visitor to redirect_url, which must lead to the business's own site address, a connected custom domain or an allowed_origins origin. Each variants entry carries exactly one of when (funnel_mode deterministic, first match by sort wins) or hint (funnel_mode ai_agent). when is a non-empty array of at most 20 predicates that all must match, e.g. [{\"op\":\"eq\",\"field\":\"budget_band\",\"value\":\"high\"}]; op is eq or neq (any text, number or boolean value), gt, gte, lt or lte (number value), contains (text value), in (values list), exists or absent (no value); field is a dotted answer name of at most 5 segments; an OR is another variants entry. order_mode (none, auto, manual) is what a submission does to orders: auto creates an order for the catalog_id product at once, manual lets the operator create it from the request card; both need catalog_id and funnel_outcome content. order_mode and catalog_id are kept when omitted, because the CRM edits them too; a funnel_outcome checkout declaration names exactly one of catalog_id (a product or a booking service; an event ticket tier is refused), event_id (needs one submission_schema field of type ticket: no options, the platform lists the event's live tiers with prices, and a submit with closed registration or a gone tier is refused) or resource_id (a booking specialist or place). A buyer known in the Mini App or signed in goes from the form straight to the checkout (product, ticket) or to the booking time picker (booking service, resource).",
         "security": [
           {
             "hubApiKey": []
@@ -103704,6 +104323,114 @@
           },
           "403": {
             "description": "Operation is not permitted.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tools/onboarding/supergroups/rebind": {
+      "post": {
+        "operationId": "rebindSupergroup",
+        "tags": [
+          "onboarding"
+        ],
+        "security": [
+          {
+            "hubApiKey": []
+          },
+          {
+            "hubBearer": []
+          }
+        ],
+        "x-required-scopes": [
+          "onboarding:write"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Canonical global response cache requires a key for a nonempty body; journey commands, direct bot connection, retry, tax, provider and billing cancellation also enforce it in the actual controller. Bot connection recovery uses its durable tenant reservation and accepts an empty body without a key."
+          }
+        ],
+        "x-idempotency": "http-cache",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "SETTINGS",
+                      "OPERATIONS",
+                      "OPEN_LINES"
+                    ]
+                  }
+                },
+                "required": [
+                  "role"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Onboarding result and next action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnboardingSupergroupBindLinksResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or missing idempotency key.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN: only the business owner releases a group role; an OAuth sign-in of another person is refused.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SG_REBIND_AFTER_SETUP: the group setup of this business has completed, its groups are no longer replaced through onboarding. SG_REBIND_SETUP_RUNNING: the setup pass is running, call again in about a minute. ONBOARDING_BUSY: another business of this owner already waits for its groups. ONBOARDING_STEP_OUT_OF_ORDER: the business has not reached its group step.",
             "content": {
               "application/problem+json": {
                 "schema": {
