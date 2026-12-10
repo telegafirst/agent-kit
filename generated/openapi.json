@@ -107111,7 +107111,7 @@
             }
           },
           "422": {
-            "description": "INVALID_INPUT: the channel has no Mini App in this zone (MAX and VK accept only ru).",
+            "description": "INVALID_INPUT: the channel has no Mini App in this zone (every channel, Telegram included, accepts only ru).",
             "content": {
               "application/problem+json": {
                 "schema": {
