@@ -202,6 +202,7 @@
           "MEDIA_SLOT_NOT_FOUND",
           "CATALOG_BOOKING_CONFIG_INVALID",
           "CATALOG_BOOKING_RESOURCE_NOT_FOUND",
+          "CATALOG_UNPAID_STEP_NOT_FOUND",
           "BOOKING_GUESTS_OVER_CAPACITY",
           "SALE_CONFIG_INVALID",
           "PRICE_OVERRIDE_INVALID",
@@ -3016,6 +3017,22 @@
           "delivery": {
             "$ref": "#/components/schemas/CatalogDelivery"
           },
+          "unpaid_order_step_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "unpaid_order_delay_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 5,
+            "maximum": 1440
+          },
           "related": {
             "type": "array",
             "items": {
@@ -4004,6 +4021,22 @@
               "hidden",
               "archived"
             ]
+          },
+          "unpaid_order_step_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "unpaid_order_delay_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 5,
+            "maximum": 1440
           },
           "catalog_scope": {
             "type": "string",
