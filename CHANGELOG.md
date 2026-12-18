@@ -2,6 +2,12 @@
 
 ## Agent-facing changes
 
+### 1.0.48 — 2026-12-18
+
+- Каналы: новый тул `edit_channel_post` — меняет или убирает кнопки уже опубликованного поста (Telegram; пост — по ссылке t.me или channel_message_id, кнопки — step_id или clear_buttons); повтор тех же кнопок отвечает unchanged; отказы CHANNEL_POST_NOT_OURS и CHANNEL_POST_NOT_FOUND. `get_public_channels` и `set_public_channel` возвращают can_post — может ли бот публиковать в канале; без права публикации `post_channel_step` отвечает CHANNEL_BOT_LACKS_RIGHT.
+- Воронки: цель шага channel_joined — человек подписался на канал бизнеса; закрывает прогон статусом completed, подписанный заранее засчитывается при входе на шаг. Новый тул `stop_chain_run` останавливает живые прогоны человека — по одной воронке (chain_id) или все сразу; человеку ничего не приходит, новые входы не блокируются.
+- Онбординг: после завершения онбординга, пока аванс пробного периода ждёт оплаты, открыты `onboarding_prepare_first_payment`, `onboarding_execute_first_payment` и `onboarding_confirm_payment_webhook`; остальные тулы онбординга отвечают ONBOARDING_JOURNEY_ALREADY_COMPLETED. Аванс закрепляет только реальная оплата через подключённую платёжную систему — не Stars и не криптовалюта; поле purchase_zone из подготовки первой оплаты убрано.
+
 ### 1.0.47 — 2026-12-08
 
 - Платежи: новый постоянный тул `probe_payment_provider` — проверка сохранённого провайдера в любой момент, и после онбординга. Prodamus отвечает честно: «linked» — ключ подошёл, «rejected» — магазин отказал в подписи (скопируйте Секретный ключ заново), «unknown» — про ключ ничего не узнали. `get_payment_config` показывает test_mode и shop_domain (без секретов). `mark_paid` проводит и онлайн-заказ, уведомление провайдера о котором не дошло: ссылки снимаются, заказ переходит на ручную оплату, settlement_note становится заметкой заказа. `issue_provider_credential_link` отдаёт две ссылки — url (Telegram без входа) и browser_url.

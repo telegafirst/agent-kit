@@ -11,6 +11,7 @@ The owner's bot can speak inside the owner's own channel or group in two ways: g
 | Bind or unbind the private access (closed channel or group) | `set_private_access_channel`, `remove_private_access_channel` |
 | Greet every new member with a funnel step | `set_channel_welcome` |
 | Publish a funnel step into the channel as a post | `post_channel_step` |
+| Change or remove the buttons of a post already in the channel | `edit_channel_post` |
 
 Every change in this reference needs the team right «settings access». If a call is refused for rights, tell the owner which right is missing; do not retry.
 
@@ -45,6 +46,18 @@ To turn the welcome off, call `set_channel_welcome` with step_id null.
 4. Read the answer and report where it was published. Do not repeat the call to «make sure»: a second call publishes a second post, unless you pass the same request_key both times, which publishes it once.
 
 VK is not supported: a community key cannot publish to the wall. Offer the owner a broadcast or the VK community itself instead.
+
+## Recipe B2: change or remove the buttons of a post that is already out
+
+Use it when the post is published and only its buttons are wrong: a changed link, a button to add, a button to take off. The text and the media of the post are not touched; to change them the owner edits the post in Telegram, or you post a new one with recipe B.
+
+1. Name the post with exactly one of: message_url (the link Telegram copies, https://t.me/<channel>/<id> for an open channel or https://t.me/c/<n>/<id> for a closed one) or channel_message_id (the id `post_channel_step` returned for that post). The bot only edits its own posts in the chat bound for the access: a link to another chat answers CHANNEL_POST_NOT_OURS and nothing is sent.
+2. Name the buttons with exactly one of: step_id (a funnel step whose buttons replace the post's, with the same link rules as in recipe A step 4) or `clear_buttons: true` (take every button off). A step with no buttons is refused with CHANNEL_STEP_UNSUPPORTED: use clear_buttons for that, never an empty step.
+3. Call `edit_channel_post` with access, channel (telegram only) and the two choices above. Show the owner the new buttons first: the change is visible to everyone at once.
+4. Read the answer. `outcome: edited` means the buttons changed; `outcome: unchanged` means the post already showed exactly these buttons, so nothing was sent and a repeat of the call is safe.
+5. Refusals: CHANNEL_POST_NOT_FOUND (the post was deleted: offer a new post), CHANNEL_POST_NOT_OURS (the link is another chat's, or the post was not published by this business bot: Telegram does not let a bot edit another author's post), CHANNEL_BOT_LACKS_RIGHT (make the bot an administrator with the right to edit messages), CHANNEL_NOT_SUPPORTED (MAX and VK cannot change buttons alone).
+
+The platform stores nothing about posts, so it cannot list them: take the link or the id from the owner or from the answer of `post_channel_step`.
 
 ## Recipe C: bind the private access
 

@@ -1904,6 +1904,18 @@
             "ru": "Публикует сразу и виден всем: только по просьбе владельца.",
             "en": "Publishes at once and everyone sees it: only at the owner's request."
           }
+        },
+        {
+          "name": "edit_channel_post",
+          "order": 7,
+          "requiredFields": [
+            "access",
+            "channel"
+          ],
+          "note": {
+            "ru": "Кнопки уже опубликованного поста: пост — по ссылке или id, кнопки — `step_id` или `clear_buttons`; текст не меняется.",
+            "en": "The buttons of an already published post: the post by link or id, the buttons by `step_id` or `clear_buttons`; the text is not changed."
+          }
         }
       ],
       "joins": {

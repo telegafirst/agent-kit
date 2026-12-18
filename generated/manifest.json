@@ -1,8 +1,8 @@
 {
-  "version": "1.0.47",
-  "pack_sha": "0f2141e2658bc24743b3d3090a8d97f0db0525faf0b8746e40d5cdde0ef643b1",
-  "generated_at": "2026-12-13T00:29:26.577Z",
-  "platform_version": "1.0.219",
+  "version": "1.0.48",
+  "pack_sha": "c1694eb14d899df5c8f9a5b2c5bdae62e4b981a0793470b3ae97c8ad7632d243",
+  "generated_at": "2026-12-18T19:03:27.045Z",
+  "platform_version": "1.0.222",
   "skills": [
     {
       "name": "telegafirst-admin",
@@ -10,16 +10,16 @@
         "name": "telegafirst-admin",
         "description": "Use when configuring, operating, or improving a TelegaFirst AI front office: offers, events, funnels, support, partner work, and customer communications.",
         "metadata": {
-          "version": "1.0.47",
-          "sha": "0f2141e2658bc24743b3d3090a8d97f0db0525faf0b8746e40d5cdde0ef643b1"
+          "version": "1.0.48",
+          "sha": "c1694eb14d899df5c8f9a5b2c5bdae62e4b981a0793470b3ae97c8ad7632d243"
         }
       },
-      "digest": "sha256:f9a6156cca18b599867b6612214ac1da7975a7f2e9ed179ee3fc72da45977871",
+      "digest": "sha256:efafc168f785df227e1ad3157e9204df5989a0c24cba3e711edae4859fa24c5c",
       "zip": "telegafirst-admin.zip",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "0e1c05f51763d115c83c80bf0111253d1141d2d70b534ef18d751f40bb146e00",
+          "sha256": "169064394b38d0c47cf004dba8e625bb9bda0a393b77732c6f1ff844862e785e",
           "bytes": 14053
         },
         {
@@ -34,8 +34,8 @@
         },
         {
           "path": "references/channels-welcome-and-post.md",
-          "sha256": "3768b0bdae7c4edffea92fbe1d21eff39981e020a16ca7faeba77a110f21e3ba",
-          "bytes": 7302
+          "sha256": "2c3286a2b4b274e7a878fb63d49000c0494fbe26b7f5136273b2cfc25743d36e",
+          "bytes": 9330
         },
         {
           "path": "references/funnel-event-online-booking.md",
@@ -90,16 +90,16 @@
         "name": "telegafirst-onboarding-site-in-a-minute",
         "description": "Use when launching a small TelegaFirst business site quickly: connect a domain, prepare pages, publish a complete bundle, and check the result.",
         "metadata": {
-          "version": "1.0.47",
-          "sha": "0f2141e2658bc24743b3d3090a8d97f0db0525faf0b8746e40d5cdde0ef643b1"
+          "version": "1.0.48",
+          "sha": "c1694eb14d899df5c8f9a5b2c5bdae62e4b981a0793470b3ae97c8ad7632d243"
         }
       },
-      "digest": "sha256:cb6492a4e89da777c134d8e801431b48d60978ddfef2744648a95b0317c59550",
+      "digest": "sha256:fad94028d3ba079eb2ee3c1c934e24103c400327730e9519a8a1b77351cee9c4",
       "zip": "telegafirst-onboarding-site-in-a-minute.zip",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "3d4d4c53b34240d938e5a05278c7ec860c4c1775dddaf68598067b8c7c48f363",
+          "sha256": "cbca980370345f7dd6a36076968f732e7b8f20a194169dae078ddf3a4ec2df26",
           "bytes": 7779
         },
         {

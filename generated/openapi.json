@@ -38,8 +38,6 @@
           "INVALID_API_VERSION",
           "INVALID_PRICING_QUOTE",
           "MALFORMED_IF_MATCH",
-          "FIRST_PAYMENT_PURCHASE_ZONE_CONFLICT",
-          "FIRST_PAYMENT_PURCHASE_ZONE_REQUIRED",
           "FIRST_PAYMENT_CURRENCY_UNSUPPORTED",
           "FIRST_PAYMENT_AMOUNT_INVALID",
           "FIRST_PAYMENT_AMOUNT_BELOW_MINIMUM",
@@ -295,6 +293,8 @@
           "CHANNEL_NOT_SUPPORTED",
           "CHANNEL_BOT_LACKS_RIGHT",
           "CHANNEL_CHAT_RESERVED",
+          "CHANNEL_POST_NOT_OURS",
+          "CHANNEL_POST_NOT_FOUND",
           "SITE_PASSWORD_NOT_FOUND",
           "SITE_PASSWORD_IN_USE",
           "SITE_PASSWORD_TOO_SHORT",
@@ -18104,6 +18104,13 @@
             ],
             "description": "Why the messenger could not be asked: the bot has no token, it did not answer in time, or it answered with an error."
           },
+          "can_post": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Can the bot publish posts in this channel: true - it is the owner or an administrator with the right to post; false - it is not, so a post with buttons will be refused; null - not known (the messenger gives no such answer, did not respond, or the bot is an administrator of a group). It does not affect ready: a channel may serve only as a subscription gate."
+          },
           "welcome": {
             "$ref": "#/components/schemas/ChannelWelcome"
           }
@@ -18116,6 +18123,7 @@
           "url",
           "ready",
           "reason",
+          "can_post",
           "welcome"
         ],
         "additionalProperties": false
@@ -18543,6 +18551,98 @@
             "minLength": 1,
             "maxLength": 128,
             "description": "The id the messenger gave the posted message; null when it returned none."
+          }
+        },
+        "required": [
+          "outcome",
+          "access",
+          "channel",
+          "channel_message_id"
+        ],
+        "additionalProperties": false
+      },
+      "ChannelPostEditBody": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "description": "Which of the two chats: `public` — the public channel, `private` — the private access channel or group."
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "telegram",
+              "max"
+            ],
+            "description": "The messenger the post lives in. Only telegram can change the buttons of a published post; max answers CHANNEL_NOT_SUPPORTED."
+          },
+          "message_url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "The link of the post: https://t.me/<channel>/<id> (a public channel) or https://t.me/c/<n>/<id> (a private one), as Telegram copies it. Give this or channel_message_id."
+          },
+          "channel_message_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The id of the post in the bound chat (the channel_message_id post_channel_step returned), a decimal string. Give this or message_url."
+          },
+          "step_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "description": "The chain step whose buttons replace the post buttons (the id from list_chain_steps); the post text stays. Give this or clear_buttons."
+          },
+          "clear_buttons": {
+            "type": "boolean",
+            "enum": [
+              true
+            ],
+            "description": "true removes every button from the post. Give this or step_id."
+          }
+        },
+        "required": [
+          "access",
+          "channel"
+        ],
+        "additionalProperties": false
+      },
+      "ChannelPostEditResult": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "edited",
+              "unchanged"
+            ],
+            "description": "edited: the messenger applied the buttons; unchanged: the post already showed exactly these buttons."
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "description": "Which of the two chats: `public` — the public channel, `private` — the private access channel or group."
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "telegram",
+              "max"
+            ]
+          },
+          "channel_message_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The id of the post in the chat, as the messenger knows it."
           }
         },
         "required": [
@@ -43322,8 +43422,6 @@
                 "enum": [
                   "robokassa",
                   "yookassa",
-                  "stars",
-                  "cryptobot",
                   "stripe",
                   "paypal",
                   "paddle",
@@ -43336,12 +43434,15 @@
               "amount": {
                 "type": "string",
                 "maxLength": 32,
-                "pattern": "^\\d+(?:\\.\\d{1,8})?$"
+                "pattern": "^\\d+(?:\\.\\d{1,2})?$"
               },
               "currency": {
                 "type": "string",
-                "minLength": 1,
-                "maxLength": 16
+                "enum": [
+                  "RUB",
+                  "USD",
+                  "EUR"
+                ]
               },
               "purchase_zone": {
                 "type": "string",
@@ -52387,6 +52488,7 @@
             "enum": [
               "order_created",
               "order_paid",
+              "channel_joined",
               null
             ]
           },
@@ -73814,6 +73916,7 @@
                     "enum": [
                       "order_created",
                       "order_paid",
+                      "channel_joined",
                       null
                     ]
                   }
@@ -90080,7 +90183,7 @@
           }
         ],
         "summary": "List and check the public channel of each messenger",
-        "description": "For each bound channel: whether the business bot reads it now (`ready`) and, when not, why (`reason`). A messenger with no bound channel is absent.",
+        "description": "For each bound channel: whether the business bot reads it now (`ready`) and, when not, why (`reason`); `can_post` says whether the bot may publish posts there (null when unknown). A messenger with no bound channel is absent.",
         "x-required-scopes": [
           "public-channel:read"
         ],
@@ -90758,6 +90861,97 @@
           },
           "422": {
             "description": "CHANNEL_ACCESS_NOT_BOUND: no chat is bound for this access on this messenger; CHANNEL_STEP_NOT_FOUND: no active chain step with this id; CHANNEL_STEP_UNSUPPORTED: the step is an album or has no content; CHANNEL_NOT_SUPPORTED: this messenger cannot do this; CHANNEL_BOT_LACKS_RIGHT: the bot is not an administrator of the chat or lacks the right",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMIT_EXCEEDED or RATE_LIMIT_UNAVAILABLE",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "editChannelPost",
+        "tags": [
+          "public-channels"
+        ],
+        "security": [
+          {
+            "hubApiKey": []
+          },
+          {
+            "hubBearer": []
+          }
+        ],
+        "summary": "Change or remove the buttons of a post already published in a chat of the business",
+        "description": "Telegram only; the text and media of the post stay as they are. Name the post with exactly one of `message_url` (a t.me link: t.me/<channel>/<id> or t.me/c/<n>/<id>) and `channel_message_id` (the id `postChannelStep` returned), and the buttons with exactly one of `step_id` (a chain step whose buttons replace the post buttons; they become links) and `clear_buttons: true`. Only the chat bound for the access is touched. A repeat is safe: buttons the post already shows answer `outcome: unchanged`. The `private` access also needs the `private-channel:write` scope.",
+        "x-required-scopes": [
+          "public-channel:write"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelPostEditBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Edited, or already showing these buttons",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelPostEditResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR: unknown access or messenger, not exactly one of message_url and channel_message_id, not exactly one of step_id and clear_buttons, or a link that is not a Telegram post link",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_API_KEY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "INSUFFICIENT_SCOPE: public-channel:write, and private-channel:write for the private access (a member needs the settings permission)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CHANNEL_ACCESS_NOT_BOUND: no chat is bound for this access on this messenger; CHANNEL_STEP_NOT_FOUND: no active chain step with this id; CHANNEL_STEP_UNSUPPORTED: the step is an album or has no content; CHANNEL_NOT_SUPPORTED: this messenger cannot do this; CHANNEL_BOT_LACKS_RIGHT: the bot is not an administrator of the chat or lacks the right; CHANNEL_POST_NOT_OURS: the link names another chat than the bound one, or the post was not published by the business bot; CHANNEL_POST_NOT_FOUND: the messenger has no such message in the bound chat",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -106860,409 +107054,216 @@
           "content": {
             "application/json": {
               "schema": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "credentials": {
-                        "oneOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "provider": {
-                                "type": "string",
-                                "enum": [
-                                  "yookassa"
-                                ]
-                              },
-                              "shop_id": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 128
-                              },
-                              "api_key": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              }
-                            },
-                            "required": [
-                              "provider",
-                              "shop_id",
-                              "api_key"
-                            ],
-                            "additionalProperties": false
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "provider": {
-                                "type": "string",
-                                "enum": [
-                                  "stripe"
-                                ]
-                              },
-                              "secret_key": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "webhook_secret": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "currency": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 16
-                              }
-                            },
-                            "required": [
-                              "provider",
-                              "secret_key",
-                              "webhook_secret"
-                            ],
-                            "additionalProperties": false
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "provider": {
-                                "type": "string",
-                                "enum": [
-                                  "robokassa"
-                                ]
-                              },
-                              "login": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 128
-                              },
-                              "password1": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "password2": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "password3": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "hash_algorithm": {
-                                "type": "string",
-                                "enum": [
-                                  "md5",
-                                  "ripemd160",
-                                  "sha1",
-                                  "sha256",
-                                  "sha384",
-                                  "sha512"
-                                ]
-                              },
-                              "test_mode": {
-                                "type": "boolean"
-                              }
-                            },
-                            "required": [
-                              "provider",
-                              "login",
-                              "password1",
-                              "password2"
-                            ],
-                            "additionalProperties": false
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "provider": {
-                                "type": "string",
-                                "enum": [
-                                  "tinkoff"
-                                ]
-                              },
-                              "terminal_key": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 128
-                              },
-                              "password": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              }
-                            },
-                            "required": [
-                              "provider",
-                              "terminal_key",
-                              "password"
-                            ],
-                            "additionalProperties": false
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "provider": {
-                                "type": "string",
-                                "enum": [
-                                  "tochka"
-                                ]
-                              },
-                              "jwt": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 4096,
-                                "writeOnly": true
-                              },
-                              "tochka_client_id": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 128
-                              },
-                              "customer_code": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 9
-                              },
-                              "merchant_id": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 15
-                              }
-                            },
-                            "required": [
-                              "provider",
-                              "jwt",
-                              "tochka_client_id"
-                            ],
-                            "additionalProperties": false
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "provider": {
-                                "type": "string",
-                                "enum": [
-                                  "getcourse"
-                                ]
-                              },
-                              "account": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 63,
-                                "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$"
-                              },
-                              "api_key": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "rotate_callback_secret": {
-                                "type": "boolean"
-                              }
-                            },
-                            "required": [
-                              "provider"
-                            ],
-                            "additionalProperties": false
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "provider": {
-                                "type": "string",
-                                "enum": [
-                                  "prodamus"
-                                ]
-                              },
-                              "shop_domain": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 253
-                              },
-                              "secret_key": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "demo_mode": {
-                                "type": "boolean"
-                              },
-                              "demo_secret_key": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              }
-                            },
-                            "required": [
-                              "provider",
-                              "shop_domain",
-                              "secret_key"
-                            ],
-                            "additionalProperties": false
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "provider": {
-                                "type": "string",
-                                "enum": [
-                                  "paypal"
-                                ]
-                              },
-                              "environment": {
-                                "type": "string",
-                                "enum": [
-                                  "sandbox",
-                                  "production"
-                                ]
-                              },
-                              "paypal_client_id": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 256
-                              },
-                              "paypal_client_secret": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "webhook_id": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 256
-                              },
-                              "currency": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 16
-                              }
-                            },
-                            "required": [
-                              "provider",
-                              "environment",
-                              "paypal_client_id",
-                              "paypal_client_secret",
-                              "webhook_id"
-                            ],
-                            "additionalProperties": false
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "provider": {
-                                "type": "string",
-                                "enum": [
-                                  "paddle"
-                                ]
-                              },
-                              "api_key": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "client_token": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "webhook_secret": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "environment": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 32
-                              }
-                            },
-                            "required": [
-                              "provider",
-                              "api_key",
-                              "client_token",
-                              "webhook_secret"
-                            ],
-                            "additionalProperties": false
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "provider": {
-                                "type": "string",
-                                "enum": [
-                                  "cryptobot"
-                                ]
-                              },
-                              "token": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "writeOnly": true
-                              },
-                              "environment": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 32
-                              }
-                            },
-                            "required": [
-                              "provider",
-                              "token"
-                            ],
-                            "additionalProperties": false
-                          }
-                        ]
-                      },
-                      "enabled": {
-                        "type": "boolean"
-                      },
-                      "default_currency": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 16
-                      },
-                      "recurring_enabled": {
-                        "type": "boolean",
-                        "deprecated": true,
-                        "description": "Deprecated and ignored: no recurring switch exists any more. Accepted so a client of the previous release is not rejected."
-                      }
-                    },
-                    "required": [
-                      "credentials"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "credentials": {
+                "type": "object",
+                "properties": {
+                  "credentials": {
+                    "oneOf": [
+                      {
                         "type": "object",
                         "properties": {
                           "provider": {
                             "type": "string",
                             "enum": [
-                              "stars"
+                              "yookassa"
                             ]
+                          },
+                          "shop_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "api_key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "shop_id",
+                          "api_key"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "stripe"
+                            ]
+                          },
+                          "secret_key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "webhook_secret": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "currency": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "secret_key",
+                          "webhook_secret"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "robokassa"
+                            ]
+                          },
+                          "login": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "password1": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "password2": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "password3": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "hash_algorithm": {
+                            "type": "string",
+                            "enum": [
+                              "md5",
+                              "ripemd160",
+                              "sha1",
+                              "sha256",
+                              "sha384",
+                              "sha512"
+                            ]
+                          },
+                          "test_mode": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "login",
+                          "password1",
+                          "password2"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "tinkoff"
+                            ]
+                          },
+                          "terminal_key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "password": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "terminal_key",
+                          "password"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "tochka"
+                            ]
+                          },
+                          "jwt": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096,
+                            "writeOnly": true
+                          },
+                          "tochka_client_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "customer_code": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 9
+                          },
+                          "merchant_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 15
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "jwt",
+                          "tochka_client_id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "getcourse"
+                            ]
+                          },
+                          "account": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 63,
+                            "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$"
+                          },
+                          "api_key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "rotate_callback_secret": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -107270,22 +107271,151 @@
                         ],
                         "additionalProperties": false
                       },
-                      "enabled": {
-                        "type": "boolean"
+                      {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "prodamus"
+                            ]
+                          },
+                          "shop_domain": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 253
+                          },
+                          "secret_key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "demo_mode": {
+                            "type": "boolean"
+                          },
+                          "demo_secret_key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "shop_domain",
+                          "secret_key"
+                        ],
+                        "additionalProperties": false
                       },
-                      "default_currency": {
-                        "type": "string",
-                        "enum": [
-                          "XTR"
-                        ]
+                      {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "paypal"
+                            ]
+                          },
+                          "environment": {
+                            "type": "string",
+                            "enum": [
+                              "sandbox",
+                              "production"
+                            ]
+                          },
+                          "paypal_client_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          "paypal_client_secret": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "webhook_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          "currency": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "environment",
+                          "paypal_client_id",
+                          "paypal_client_secret",
+                          "webhook_id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "paddle"
+                            ]
+                          },
+                          "api_key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "client_token": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "webhook_secret": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024,
+                            "writeOnly": true
+                          },
+                          "environment": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 32
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "api_key",
+                          "client_token",
+                          "webhook_secret"
+                        ],
+                        "additionalProperties": false
                       }
-                    },
-                    "required": [
-                      "credentials"
-                    ],
-                    "additionalProperties": false
+                    ]
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "default_currency": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16
+                  },
+                  "recurring_enabled": {
+                    "type": "boolean",
+                    "deprecated": true,
+                    "description": "Deprecated and ignored: no recurring switch exists any more. Accepted so a client of the previous release is not rejected."
                   }
-                ]
+                },
+                "required": [
+                  "credentials"
+                ],
+                "additionalProperties": false
               }
             }
           }
@@ -107376,14 +107506,9 @@
                     "enum": [
                       "robokassa",
                       "yookassa",
-                      "stars",
                       "cryptobot",
                       "stripe",
-                      "paypal",
-                      "paddle",
-                      "tinkoff",
                       "prodamus",
-                      "tochka",
                       "getcourse"
                     ]
                   },
@@ -107487,8 +107612,6 @@
                     "enum": [
                       "robokassa",
                       "yookassa",
-                      "stars",
-                      "cryptobot",
                       "stripe",
                       "paypal",
                       "paddle",
@@ -108247,8 +108370,6 @@
                     "enum": [
                       "robokassa",
                       "yookassa",
-                      "stars",
-                      "cryptobot",
                       "stripe",
                       "paypal",
                       "paddle",
@@ -108261,18 +108382,14 @@
                   "amount": {
                     "type": "string",
                     "maxLength": 32,
-                    "pattern": "^\\d+(?:\\.\\d{1,8})?$"
+                    "pattern": "^\\d+(?:\\.\\d{1,2})?$"
                   },
                   "currency": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 16
-                  },
-                  "purchase_zone": {
-                    "type": "string",
                     "enum": [
-                      "ru",
-                      "com"
+                      "RUB",
+                      "USD",
+                      "EUR"
                     ]
                   }
                 },

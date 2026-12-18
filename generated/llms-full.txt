@@ -1,4 +1,4 @@
-Generated: 2026-12-13T01:02:46.885Z
+Generated: 2026-12-18T19:30:06.093Z
 
 ## Connect TelegaFirst CRM
 1. URL MCP: https://mcp.telegafirst.com/api/v1/mcp
@@ -158,6 +158,7 @@ Read `https://telegafirst.com/auth.md` and `https://telegafirst.com/docs/authori
 - `DELETE /api/v1/tools/private-access-channels/{channel}` _(scopes: private-channel:write)_ — Unbind the private access channel or group of one messenger
 - `PUT /api/v1/tools/channel-welcomes/{access}` _(scopes: public-channel:write)_ — Set or clear the welcome a newcomer sees
 - `POST /api/v1/tools/channel-posts` _(scopes: public-channel:write)_ — Post a chain step into a chat of the business
+- `PATCH /api/v1/tools/channel-posts` _(scopes: public-channel:write)_ — Change or remove the buttons of a post already published in a chat of the business
 - `GET /api/v1/tools/site/mini-app-data` _(scopes: site:read)_ — Read what the mini-app pages saved for buyers
 - `PUT /api/v1/tools/site/mini-app-data` _(scopes: site:write)_ — Set or delete one value a mini-app page keeps for a buyer
 - `GET /api/v1/tools/storefront` _(scopes: storefront:read)_ — Read tenant storefront settings
